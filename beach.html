@@ -2323,23 +2323,14 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}body{background:var(--paper)
 
   </button>
 </div>
-</div><p class="feature-subtitle" id="beachType"></p><div class="hero-facts" id="heroFacts"></div><div class="hero-cta"><a class="primary-link" href="#directions">Get directions <span aria-hidden="true">↗</span></a><a class="secondary-link" href="#beach-facts">Beach details <span aria-hidden="true">↓</span></a></div></div></section><nav class="jump-nav"><a href="#beach-facts">Beach guide</a><a href="#weather">Weather</a><a href="#stay">Stay nearby</a><a href="#eat">Food &amp; drinks</a><a href="#directions">Directions</a><a href="#experiences">Things to do</a></nav><section class="editorial-section" id="beach-facts"><p class="eyebrow">01 / KNOW BEFORE YOU GO</p><h2 class="editorial-title">Is this your kind of beach?</h2><div class="guide-columns"><div class="guide-panel"><h3 class="panel-title">The beach at a glance</h3><div class="beach-info-grid" id="beachInfoGrid">
+</div><p class="feature-subtitle" id="beachType"></p><div class="hero-facts" id="heroFacts"></div><div class="hero-cta"><a class="primary-link" href="#directions">Get directions <span aria-hidden="true">↗</span></a><a class="secondary-link" href="#beach-facts">Beach details <span aria-hidden="true">↓</span></a></div></div></section><nav class="jump-nav"><a href="#beach-facts">Beach guide</a><a href="#weather">Weather</a><a href="#stay">Stay nearby</a><a href="#beach-bars">Beach Bars</a><a href="#practical">Traveler Insights</a><a href="#eat">Restaurants</a><a href="#directions">Directions</a><a href="#experiences">Things to do</a></nav><section class="editorial-section" id="beach-facts"><p class="eyebrow">01 / KNOW BEFORE YOU GO</p><h2 class="editorial-title">Is this your kind of beach?</h2><div class="guide-columns"><div class="guide-panel"><h3 class="panel-title">The beach at a glance</h3><div class="beach-info-grid" id="beachInfoGrid">
 </div></div><div class="guide-panel"><h3 class="panel-title">Facilities</h3><div class="facilities-grid" id="facilitiesGrid">
 </div></div></div></section><section class="weather-section" id="weather"><div class="weather-heading"><h2>Today by the sea</h2><span>Current conditions &amp; hourly forecast</span></div><div class="weather-container" id="weatherContainer"><p class="weather-notice">Loading weather…</p>
 </div></section><section class="editorial-section" id="stay"><p class="eyebrow">02 / STAY A LITTLE LONGER</p><h2 class="editorial-title">Accommodation near this beach</h2><div class="accommodation-row" id="accommodationRow">
 </div></section><section class="editorial-section" id="about"><p class="eyebrow">03 / THE EXPERIENCE</p><h2 class="editorial-title">A closer look</h2><div class="description collapsed" id="description">
 </div><button aria-expanded="false" class="see-more" id="seeMore" type="button">See more</button><div class="highlights-section" id="highlightsSection">
-</div></section><section class="editorial-section" id="eat"><p class="eyebrow">04 / TASTE THE COAST</p><h2 class="editorial-title">Food &amp; drinks</h2><div class="section-title" id="beachBarsTitle" style="display:none;">
-
-  Beach Bars nearby
-
-</div><div class="beachbars-row" id="beachBarsRow">
-</div><div class="section-title" id="restaurantsTitle" style="display:none;">
-
-  Restaurants nearby
-
-</div><div class="restaurants-row" id="restaurantsRow">
-</div><p class="empty-section" id="foodStatus">Loading nearby places…</p></section><section class="editorial-section" id="practical"><p class="eyebrow">05 / PLAN YOUR DAY</p><h2 class="editorial-title">Traveler insights</h2><div class="traveler-insights">
+</div></section><section class="editorial-section" id="beach-bars"><p class="eyebrow">04 / BY THE SEA</p><h2 class="editorial-title" id="beachBarsTitle">Beach Bars nearby</h2><div class="beachbars-row" id="beachBarsRow">
+</div><p class="empty-section" id="beachBarsStatus" role="status">Loading beach bars…</p></section><section class="editorial-section" id="practical"><p class="eyebrow">05 / PLAN YOUR DAY</p><h2 class="editorial-title">Traveler insights</h2><div class="traveler-insights">
 <div class="insight-row">
 <div class="insight-label">
 
@@ -2412,7 +2403,8 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}body{background:var(--paper)
 <div class="insight-value" id="idealFor">
 </div>
 </div>
-</div></section><section class="directions-section" id="directions"><div class="take-me-section">
+</div></section><section class="editorial-section" id="eat"><p class="eyebrow">06 / TASTE THE COAST</p><h2 class="editorial-title" id="restaurantsTitle">Restaurants nearby</h2><div class="restaurants-row" id="restaurantsRow">
+</div><p class="empty-section" id="restaurantsStatus" role="status">Loading restaurants…</p></section><section class="directions-section" id="directions"><div class="take-me-section">
 <div class="take-me-overlay">
 <div class="take-me-content">
 <div class="take-me-small">
@@ -2432,7 +2424,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}body{background:var(--paper)
       </button>
 </div>
 </div>
-</div></section><section class="editorial-section" id="experiences"><p class="eyebrow">06 / MORE TO DISCOVER</p><h2 class="editorial-title">Beyond the beach</h2><div class="section-title">
+</div></section><section class="editorial-section" id="experiences"><p class="eyebrow">07 / MORE TO DISCOVER</p><h2 class="editorial-title">Beyond the beach</h2><div class="section-title">
 
   Travel Essentials
 
@@ -2674,7 +2666,7 @@ const tasks = [
   ["localBusinessesRow", () => loadLocalBusinesses(beachId)],
   ["whatToDoRow", () => loadWhatToDo(beachId)]
 ];
-locationRequest.then(value=>{userLocation=value;const results=tasks.map(([id,fn])=>Promise.resolve().then(fn).then(()=>{if(!["beachBarsRow","restaurantsRow"].includes(id))showSectionMessage(id,"No listings to display.");return true;}).catch(()=>{if(!["beachBarsRow","restaurantsRow"].includes(id))showSectionMessage(id,"Listings could not be loaded.");return false;}));Promise.all(results).then(ok=>{const el=document.getElementById("foodStatus");const populated=["beachBarsRow","restaurantsRow"].some(id=>document.getElementById(id).children.length);el.hidden=populated&&ok[1]&&ok[2];if(!el.hidden)el.textContent=ok[1]&&ok[2]?"No nearby food or drink listings to display.":"Some nearby listings could not be loaded.";});});
+locationRequest.then(value=>{userLocation=value;const results=tasks.map(([id,fn])=>Promise.resolve().then(fn).then(()=>{if(!["beachBarsRow","restaurantsRow"].includes(id))showSectionMessage(id,"No listings to display.");return true;}).catch(()=>{if(!["beachBarsRow","restaurantsRow"].includes(id))showSectionMessage(id,"Listings could not be loaded.");return false;}));[[1,"beachBarsRow","beachBarsStatus","beach bars"],[2,"restaurantsRow","restaurantsStatus","restaurants"]].forEach(([index,rowId,statusId,label])=>{results[index].then(ok=>{const el=document.getElementById(statusId);const populated=document.getElementById(rowId).children.length>0;el.hidden=populated&&ok;if(!el.hidden)el.textContent=ok?`No nearby ${label} to display.`:`Nearby ${label} could not be fully loaded.`;});});});
 
 
 
