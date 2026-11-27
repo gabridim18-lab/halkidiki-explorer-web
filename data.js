@@ -1,6 +1,41 @@
 const accommodations = [
 
         {
+            id: "standard_suite_in_nea_kallikrateia",
+            beachSlug: "vergia-beach",
+            flyer: "standard-suite-in-nea-kallikrateia.webp"
+        },
+        
+
+        {
+            id: "deluxe_suite_in_nea_kallikrateia",
+            beachSlug: "vergia-beach",
+            flyer: "deluxe-suite-in-nea-kallikrateia.webp"
+        },
+        
+
+        {
+            id: "nea_kallikrateia_in_nea_kallikrateia",
+            beachSlug: "vergia-beach",
+            flyer: "nea-kallikrateia-in-nea-kallikrateia.webp"
+        },
+        
+
+        {
+            id: "premium_apartment_in_nea_kallikrateia",
+            beachSlug: "vergia-beach",
+            flyer: "premium-apartment-in-nea-kallikrateia.webp"
+        },
+        
+
+        {
+            id: "prime_luxury_villa_in_nea_vrasna",
+            beachSlug: "nea-vrasna-beach",
+            flyer: "prime-luxury-villa-in-nea-vrasna.webp"
+        },
+        
+
+        {
             id: "mm_villas_vourvourou",
             beachSlug: "karydi-beach",
             flyer: "mm-villas-vourvourou.webp"
