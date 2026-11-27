@@ -1,539 +1,302 @@
 <!DOCTYPE html>
 
 <html lang="en">
-
 <head>
-
-<link rel="icon" type="image/png" href="favicon-32x32.png">
-
-  <meta charset="UTF-8" />
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
-
-  <title>Accommodation</title>
-
-  <link
-    rel="stylesheet"
-    href="style.css"
-  />
-
-</head>
-
+<link href="favicon-32x32.png" rel="icon" type="image/png"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stay Journal — Halkidiki Explorer</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#163c40;--teal:#086f70;--muted:#607477;--line:#dce2d8;--sage:#e5eee5;--sand:#eee5d6;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #65aaa5;outline-offset:3px}img{max-width:100%}[hidden]{display:none!important}.accommodation-page{max-width:1350px;margin:auto;padding:0 36px 36px}.details{min-width:0}.masthead{min-height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.masthead a{text-decoration:none;color:var(--teal);font-size:12px;font-weight:750}.brand{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.top-header{display:flex;gap:12px;align-items:flex-start;padding:24px 0 17px}.back-btn{border:1px solid var(--line);background:#fff;border-radius:50%;width:40px;height:40px;flex-shrink:0;color:var(--teal);font-size:21px}.title-area{min-width:0;flex:1}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 5px}h1{font:normal clamp(32px,4.2vw,58px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:0 0 12px;overflow-wrap:anywhere}.category-actions-row,.category-favorite-row,.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.category-actions-row{justify-content:space-between}.category-favorite-row{min-width:0}#category{font-size:11px;font-weight:800;text-transform:capitalize;background:var(--sage);padding:7px 12px;border-radius:8px;color:var(--teal)}.favorite-circle-btn,.share-icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:var(--teal);border-radius:50%;font-size:20px;flex-shrink:0}.rating-box{background:var(--teal);color:white;border-radius:8px;padding:8px 12px;font-weight:800;font-size:13px}.stay-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:15px;align-items:start}.gallery-wrapper{position:relative;min-width:0;background:#d9e7e0;border-radius:22px;overflow:hidden}.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:400px}.gallery::-webkit-scrollbar{display:none}.gallery img{width:100%;flex:0 0 100%;height:clamp(400px,36vw,490px);object-fit:cover;scroll-snap-align:start;cursor:zoom-in;display:block;background:var(--sage)}.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;border-radius:50%;background:#fffE;color:var(--ink);width:42px;height:42px;font-size:28px;line-height:1}.gallery-left{left:12px}.gallery-right{right:12px}.photo-tools{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:10px}.photo-tools span,.photo-tools button{border:0;background:#163c40dc;color:white;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:700;pointer-events:auto}.thumbnail-row{display:flex;gap:7px;overflow-x:auto;margin-top:8px;scrollbar-width:thin;padding:2px}.thumbnail-row button{border:2px solid transparent;padding:0;border-radius:8px;overflow:hidden;flex:0 0 83px;background:var(--sage)}.thumbnail-row button.active{border-color:var(--teal)}.thumbnail-row img{width:100%;height:56px;display:block;object-fit:cover}.stay-side{display:grid;gap:12px;min-width:0}.stay-snapshot-card,.booking-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.snapshot-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.snapshot-kicker,.experience-kicker{font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}h2{font:normal 30px/1.1 Georgia,serif;letter-spacing:-.035em;margin:5px 0 14px}.snapshot-map-btn{border:1px solid #b9c9bf;background:transparent;color:var(--teal);border-radius:8px;padding:9px;font-size:11px;font-weight:800;max-width:105px;flex-shrink:0}.snapshot-main-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;border-bottom:1px solid var(--line);padding-bottom:13px}.snapshot-stat{display:flex;align-items:center;flex-direction:column;text-align:center;gap:3px;min-width:0}.snapshot-svg-icon{width:30px;height:30px;color:var(--teal);display:grid;place-items:center}.snapshot-svg-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.snapshot-stat strong{font:normal 26px/1.1 Georgia,serif;overflow-wrap:anywhere}.snapshot-stat span{font-size:10px;color:var(--muted);font-weight:650}.snapshot-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.snapshot-pill{font-size:11px;font-weight:650;padding:5px 9px;border-radius:7px;background:#edf2eb;color:var(--ink)}.snapshot-pill:has(span:empty){display:none}.booking-panel{background:var(--ink);color:white}.booking-panel .eyebrow{color:#b4d7cc}.booking-panel h2{margin-bottom:6px}.booking-panel>p:not(.eyebrow){font-size:12px;color:#d4e5e0;margin:0 0 12px}.request-offer-btn,.whatsapp-btn{width:100%;border:0;border-radius:10px;background:#dcebcf;color:#163c40;font-size:14px;font-weight:850;padding:13px 15px;min-height:45px}.booking-form{display:none;flex-direction:column;gap:9px;margin-top:13px}.booking-form input,.booking-form textarea{width:100%;min-width:0;border:1px solid #d5e0d6;background:#fff;color:#163c40;padding:10px 11px;border-radius:8px;font-size:14px;min-height:42px}.booking-form textarea{min-height:75px;resize:vertical}.dates-row,.guests-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.date-field,.counter-box{min-width:0}.date-field label,.counter-box>span{display:block;color:#dce9e4;font-size:11px;font-weight:700;margin-bottom:4px}.counter-controls{display:flex;align-items:center;justify-content:space-between;background:#ffffff13;border-radius:8px;padding:4px;gap:4px}.counter-controls button{border:0;border-radius:7px;background:#fff;color:var(--ink);height:32px;width:32px;font-size:18px}.counter-controls span{font-weight:750}.booking-safe-note{font-size:10px;text-align:center;color:#c9ded7}#childrenAges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#childrenAges:empty{display:none}.editorial{margin-top:30px;min-width:0}.editorial h2{font-size:clamp(27px,3vw,40px);margin-bottom:12px}.amenities-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.amenity-card{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;font-size:12px;font-weight:650;overflow-wrap:anywhere}.amenity-icon-wrap{display:grid;place-items:center;flex:0 0 27px}.amenity-icon{width:25px;height:25px;object-fit:contain}.about-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:17px;align-items:start}.description-box{white-space:normal;line-height:1.75;font-size:15px;border-left:3px solid #a7bdb0;padding:0 0 0 17px;position:relative;overflow-wrap:anywhere}.collapsed-description{max-height:210px;overflow:hidden}.collapsed-description:after{content:"";position:absolute;bottom:0;left:0;right:0;height:35px;background:linear-gradient(transparent,var(--paper));pointer-events:none}.description-see-more{color:var(--teal);font-size:13px;font-weight:800;background:none;border:0;padding:9px 0 0 17px}.connected-beach-card{position:relative;min-height:235px;display:flex;align-items:flex-end;border-radius:17px;overflow:hidden;background:linear-gradient(140deg,#4c8a83,#163c40);background-size:cover;background-position:center;color:white}.beach-card-content{position:relative;background:linear-gradient(transparent,#163c40e8);padding:28px 20px 17px;width:100%}.beach-card-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#d6e8df}.connected-beach-card h2{margin:5px 0;font-size:30px}.connected-beach-card p{font-size:12px;margin:6px 0 13px;color:#e3efea}#openBeachBtn{border:0;border-radius:8px;background:#fff;color:var(--teal);padding:9px 12px;font-size:12px;font-weight:800}.stay-experience{margin-top:30px;background:#163c40;color:#fff;border-radius:23px;padding:24px;background-size:cover;background-position:center;overflow:hidden}.experience-header{display:flex;justify-content:space-between;gap:12px;align-items:center}.experience-header>div:first-child{min-width:0}.experience-kicker{color:#bcddd1}.experience-header h2{font-size:clamp(27px,3vw,40px);margin:5px 0}.experience-header p{margin:0;color:#d5e6df;font-size:13px}.experience-score{background:#e5eee5;color:var(--ink);border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}.experience-score span{font:normal 26px/1 Georgia,serif}.experience-score small{font-size:10px}.experience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}.experience-card{background:#eff4ed!important;color:var(--ink);padding:13px;border-radius:11px;min-width:0;overflow-wrap:anywhere}.experience-card>span{font-size:20px}.experience-card h3{margin:4px 0;font-size:12px;color:var(--teal)}.experience-card p{font-size:13px;line-height:1.4;margin:0}.nearby-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.stay-linked-section{min-width:0}.stay-linked-section h3{font-size:13px;margin:0 0 8px;color:#fff}.linked-mini-card{position:relative;display:block;overflow:hidden;border-radius:12px;background:white;color:var(--ink);text-decoration:none;cursor:pointer}.linked-mini-card.locked{cursor:default}.linked-mini-card img{width:100%;height:155px;object-fit:cover;display:block;background:var(--sage)}.linked-mini-card>div:not(.zone-food-soon){padding:11px}.linked-mini-card strong{display:block;font:normal 20px/1.15 Georgia,serif;overflow-wrap:anywhere}.linked-mini-card span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.zone-food-soon{position:absolute;top:8px;left:8px;background:#fff;border-radius:6px;padding:5px 7px;font-size:10px;font-weight:800}.site-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ink);color:#fff;padding:22px 36px;font-size:12px}.footer-right{display:flex;gap:16px;flex-wrap:wrap}.footer-right a{text-decoration:none}.image-modal{position:fixed;inset:0;background:#07191cf5;z-index:100;display:none;align-items:center;justify-content:center;padding:55px}.image-modal.active{display:flex}.modal-image{max-height:88vh;max-width:100%;object-fit:contain}.image-close,.image-nav{position:absolute;border:0;border-radius:50%;background:#fff;color:var(--ink);width:44px;height:44px;font-size:25px;display:grid;place-items:center}.image-close{right:15px;top:15px}.image-prev{left:12px;top:50%}.image-next{right:12px;top:50%}#loader{position:fixed;inset:0;background:var(--paper);z-index:200;display:grid;place-items:center}.loader-spinner{width:36px;height:36px;border:3px solid #c8dcd0;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.notice{margin:10px 0;padding:10px;background:var(--sand);font-size:12px;border-radius:8px;color:var(--ink)}.image-unavailable{object-fit:contain!important;background:#d5e4dc!important}.empty-note{color:var(--muted);font-size:12px}.gallery-empty{min-height:250px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+@media(max-width:900px){.accommodation-page{padding:0 20px 24px}.stay-main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.amenities-row{grid-template-columns:repeat(4,minmax(0,1fr))}.snapshot-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.accommodation-page{padding:0 12px 20px}.masthead{min-height:44px}.brand,.masthead a{font-size:10px}.top-header{padding:12px 0 10px;gap:7px}.back-btn{width:34px;height:34px;font-size:18px}.eyebrow{font-size:9px}h1{font-size:clamp(28px,7vw,37px);margin-bottom:7px}.category-actions-row{gap:4px}.category-favorite-row,.header-actions{gap:5px}#category{font-size:10px;padding:5px 7px}.favorite-circle-btn,.share-icon-btn{width:33px;height:33px;font-size:17px}.rating-box{font-size:11px;padding:6px 8px}.stay-main{grid-template-columns:1fr;gap:9px}.gallery-wrapper{border-radius:15px}.gallery{min-height:0}.gallery img{height:clamp(205px,61vw,285px)}.gallery-arrow{width:36px;height:36px}.gallery-left{left:7px}.gallery-right{right:7px}.photo-tools{bottom:8px;left:8px;right:8px}.photo-tools span,.photo-tools button{padding:7px 9px;font-size:10px}.thumbnail-row{gap:5px;margin-top:4px}.thumbnail-row button{flex-basis:60px}.thumbnail-row img{height:39px}.stay-side{gap:8px}.stay-snapshot-card,.booking-panel{padding:12px;border-radius:14px}.snapshot-header h2{font-size:23px;margin:3px 0 8px}.snapshot-kicker{font-size:9px}.snapshot-map-btn{font-size:10px;max-width:94px;padding:7px}.snapshot-main-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding-bottom:8px}.snapshot-svg-icon{width:24px;height:24px}.snapshot-svg-icon svg{width:19px;height:19px}.snapshot-stat strong{font-size:20px}.snapshot-stat span{font-size:9px}.snapshot-pills{margin-top:8px;gap:4px}.snapshot-pill{font-size:10px;padding:4px 6px}.booking-panel h2{font-size:24px}.booking-panel>p:not(.eyebrow){font-size:11px;margin-bottom:8px}.request-offer-btn{min-height:42px;padding:10px}.editorial{margin-top:21px}.editorial h2{font-size:28px;margin-bottom:9px}.amenities-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.amenity-card{padding:7px 5px;font-size:10px;gap:5px}.amenity-icon-wrap{flex-basis:22px}.amenity-icon{width:21px;height:21px}.about-grid{grid-template-columns:1fr;gap:12px}.description-box{font-size:14px;padding-left:12px}.collapsed-description{max-height:125px}.description-see-more{padding-left:12px}.connected-beach-card{min-height:160px;border-radius:14px}.beach-card-content{padding:18px 13px 12px}.connected-beach-card h2{font-size:26px}.stay-experience{margin-top:20px;border-radius:16px;padding:13px}.experience-header h2{font-size:26px}.experience-header p{font-size:11px}.experience-score{padding:8px}.experience-score span{font-size:22px}.experience-grid{gap:6px;margin-top:12px}.experience-card{padding:9px}.experience-card>span{font-size:16px}.experience-card h3{font-size:11px}.experience-card p{font-size:12px}.nearby-grid{grid-template-columns:1fr;gap:12px}.linked-mini-card{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}.linked-mini-card img{height:95px}.linked-mini-card strong{font-size:18px}.linked-mini-card>div:not(.zone-food-soon){padding:9px}.stay-linked-section h3{margin-bottom:5px}.site-footer{padding:16px 13px;font-size:11px}.image-modal{padding:40px 10px}.image-nav{width:35px;height:35px}.image-close{width:38px;height:38px}}
+@media(max-width:360px){.snapshot-stat strong{font-size:18px}.snapshot-stat span{font-size:8px}.snapshot-map-btn{max-width:80px}.dates-row{grid-template-columns:1fr}.amenities-row{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+.photo-column{min-width:0;max-width:100%}.thumbnail-row{max-width:100%}.stay-main>*{min-width:0}@media(max-width:680px){.stay-main,.about-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head>
 <body>
 <div id="loader">
-
-  <div class="loader-spinner"></div>
-
+<div class="loader-spinner"></div>
 </div>
 <div class="accommodation-page">
-
-  <div class="details">
-
-<div class="top-header">
-
-  <button
-    class="back-btn"
-    onclick="history.back()"
-  >
+<div class="details"><header class="masthead"><a href="accommodations.html">← Explore stays</a><a class="brand" href="index.html">Halkidiki Explorer</a></header>
+<div class="notice" hidden="" id="previewNotice" role="status"></div><div class="top-header">
+<button aria-label="Go back" class="back-btn" onclick='if(history.length&gt;1){history.back()}else{location.href="accommodations.html"}'>
     ←
   </button>
-
-  <div class="title-area">
-
-    <h1 id="title"></h1>
-
-    <div class="category-actions-row">
-
-      <div class="category-favorite-row">
-
-  <div id="category"></div>
-
-  <button
-    id="favoriteBtn"
-    class="favorite-circle-btn"
-    onclick="toggleFavorite()"
-    aria-label="Favorite"
-  >
+<div class="title-area"><p class="eyebrow">THE HALKIDIKI STAY COLLECTION</p>
+<h1 id="title"></h1>
+<div class="category-actions-row">
+<div class="category-favorite-row">
+<div id="category"></div>
+<button aria-label="Favorite" class="favorite-circle-btn" id="favoriteBtn" onclick="toggleFavorite()">
     ♡
   </button>
-
 </div>
-
-      <div class="header-actions">
-
-  <div class="rating-box">
-
-    <span id="rating"></span>
-
-  </div>
-
-  <button
-    class="share-icon-btn"
-    onclick="shareAccommodation()"
-    aria-label="Share"
-  >
-
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-
-      <circle cx="18" cy="5" r="3"></circle>
-      <circle cx="6" cy="12" r="3"></circle>
-      <circle cx="18" cy="19" r="3"></circle>
-
-      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-
-    </svg>
-
-  </button>
-
+<div class="header-actions">
+<div class="rating-box">
+<span id="rating"></span>
 </div>
-
-    </div>
-
- </div>
-
+<button aria-label="Share" class="share-icon-btn" onclick="shareAccommodation()">
+<svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg">
+<circle cx="18" cy="5" r="3"></circle>
+<circle cx="6" cy="12" r="3"></circle>
+<circle cx="18" cy="19" r="3"></circle>
+<line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+<line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+</svg>
+</button>
 </div>
-
-
-    <div class="gallery-wrapper">
-
-     <button
-     class="gallery-arrow gallery-left"
-      onclick="scrollGallery(-1)"
-      >
+</div>
+</div>
+</div><section class="stay-main"><div class="photo-column"><div class="gallery-wrapper">
+<button aria-label="Previous photo" class="gallery-arrow gallery-left" onclick="scrollGallery(-1)" type="button">
       ‹
        </button>
-
-     <div
-      class="gallery"
-      id="gallery">
-     </div>
-
-     <button
-       class="gallery-arrow gallery-right"
-       onclick="scrollGallery(1)"
-       >
+<div class="gallery" id="gallery">
+</div>
+<button aria-label="Next photo" class="gallery-arrow gallery-right" onclick="scrollGallery(1)" type="button">
        ›
        </button>
-
-   </div>
-
-
-
-
- <section class="stay-hero-panel">
-
-  <div
-    class="connected-beach-card"
-    id="connectedBeachCard"
-  >
-
-    <div class="beach-card-content">
-
-      <div class="beach-card-label">
-        Connected beach
-      </div>
-
-      <h2 id="connectedBeachName"></h2>
-
-      <p id="connectedBeachMeta"></p>
-
-      <button id="openBeachBtn">
-        Explore this beach →
-      </button>
-
-    </div>
-
-  </div>
-
-    <section class="stay-snapshot-card">
-
-    <div class="snapshot-header">
-      <div>
-        <div class="snapshot-kicker">
+<div class="photo-tools"><span id="photoCounter">Photos</span><button onclick="openImageModal(currentImageIndex)" type="button">View gallery ↗</button></div></div><div aria-label="Photo thumbnails" class="thumbnail-row" id="photoThumbs"></div></div><aside class="stay-side"><section class="stay-snapshot-card">
+<div class="snapshot-header">
+<div>
+<div class="snapshot-kicker">
           Stay snapshot
         </div>
-        <h2>Your stay at a glance</h2>
-      </div>
-
-      <button
-        id="mapsButton"
-        class="snapshot-map-btn"
-      >
+<h2>Your stay at a glance</h2>
+</div>
+<button class="snapshot-map-btn" id="mapsButton">
         Take me to the stay
       </button>
-    </div>
-
-    <div class="snapshot-main-grid">
-
-      <div class="snapshot-stat">
-        <div class="snapshot-svg-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Z"/>
-            <path d="M8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Z"/>
-            <path d="M2 19c.4-3.1 2.7-5 6-5s5.6 1.9 6 5"/>
-            <path d="M10 19c.35-2.5 2.3-4 5-4 3.1 0 5.3 1.7 6 4"/>
-          </svg>
-        </div>
-        <strong id="guestsValue"></strong>
-        <span>Guests</span>
-      </div>
-
-      <div class="snapshot-stat">
-        <div class="snapshot-svg-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 11V6a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v4"/>
-            <path d="M13 11h8v9"/>
-            <path d="M3 20V9"/>
-            <path d="M3 15h18"/>
-          </svg>
-        </div>
-        <strong id="bedroomsValue"></strong>
-        <span>Bedrooms</span>
-      </div>
-
-      <div class="snapshot-stat">
-        <div class="snapshot-svg-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M7 11h10v4a5 5 0 0 1-10 0v-4Z"/>
-            <path d="M5 11h14"/>
-            <path d="M9 4h6v7"/>
-            <path d="M10 20l-1 2"/>
-            <path d="M14 20l1 2"/>
-          </svg>
-        </div>
-        <strong id="bathroomsValue"></strong>
-        <span>Bathroom</span>
-      </div>
-
-      <div class="snapshot-stat">
-        <div class="snapshot-svg-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 4h16v16H4V4Z"/>
-            <path d="M8 16L16 8"/>
-            <path d="M9 8h7v7"/>
-          </svg>
-        </div>
-        <strong id="sizeValue"></strong>
-        <span>Living space</span>
-      </div>
-
-    </div>
-
-    <div class="snapshot-pills">
-
-      <div class="snapshot-pill">
-        <span id="distanceValue"></span>
-      </div>
-
-      <div class="snapshot-pill">
-        <span id="viewValue"></span>
-      </div>
-
-      <div class="snapshot-pill">
-        <span id="zoneValue"></span>
-      </div>
-
-      <div
-        class="snapshot-pill"
-        id="poolStatusCard"
-      >
-        <span id="poolStatusValue"></span>
-      </div>
-
-      <div
-        class="snapshot-pill"
-        id="petStatusCard"
-      >
-        <span id="petStatusValue"></span>
-      </div>
-
-    </div>
-
-  </section>
-
-</section>
-
-<div class="amenities-row" id="amenitiesRow"></div>
-
-<button
-  type="button"
-  class="request-offer-btn"
-  onclick="toggleBookingForm()"
->
-  Request Offer
-</button>
-
-
-
-<div
-  class="booking-form"
-  id="bookingForm"
->
-
-  <input
-  type="text"
-  id="guestName"
-  placeholder="Your name"
->
-
+</div>
+<div class="snapshot-main-grid">
+<div class="snapshot-stat">
+<div class="snapshot-svg-icon">
+<svg viewbox="0 0 24 24">
+<path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Z"></path>
+<path d="M8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Z"></path>
+<path d="M2 19c.4-3.1 2.7-5 6-5s5.6 1.9 6 5"></path>
+<path d="M10 19c.35-2.5 2.3-4 5-4 3.1 0 5.3 1.7 6 4"></path>
+</svg>
+</div>
+<strong id="guestsValue"></strong>
+<span>Guests</span>
+</div>
+<div class="snapshot-stat">
+<div class="snapshot-svg-icon">
+<svg viewbox="0 0 24 24">
+<path d="M3 11V6a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v4"></path>
+<path d="M13 11h8v9"></path>
+<path d="M3 20V9"></path>
+<path d="M3 15h18"></path>
+</svg>
+</div>
+<strong id="bedroomsValue"></strong>
+<span>Bedrooms</span>
+</div>
+<div class="snapshot-stat">
+<div class="snapshot-svg-icon">
+<svg viewbox="0 0 24 24">
+<path d="M7 11h10v4a5 5 0 0 1-10 0v-4Z"></path>
+<path d="M5 11h14"></path>
+<path d="M9 4h6v7"></path>
+<path d="M10 20l-1 2"></path>
+<path d="M14 20l1 2"></path>
+</svg>
+</div>
+<strong id="bathroomsValue"></strong>
+<span>Bathroom</span>
+</div>
+<div class="snapshot-stat">
+<div class="snapshot-svg-icon">
+<svg viewbox="0 0 24 24">
+<path d="M4 4h16v16H4V4Z"></path>
+<path d="M8 16L16 8"></path>
+<path d="M9 8h7v7"></path>
+</svg>
+</div>
+<strong id="sizeValue"></strong>
+<span>Living space</span>
+</div>
+</div>
+<div class="snapshot-pills">
+<div class="snapshot-pill">
+<span id="distanceValue"></span>
+</div>
+<div class="snapshot-pill">
+<span id="viewValue"></span>
+</div>
+<div class="snapshot-pill">
+<span id="zoneValue"></span>
+</div>
+<div class="snapshot-pill" id="poolStatusCard">
+<span id="poolStatusValue"></span>
+</div>
+<div class="snapshot-pill" id="petStatusCard">
+<span id="petStatusValue"></span>
+</div>
+</div>
+</section><section class="booking-panel" id="request"><p class="eyebrow">DIRECT WITH THE HOST</p><h2>Make it your stay.</h2><p>Choose your dates and send an enquiry. No payment required.</p><button aria-controls="bookingForm" aria-expanded="false" class="request-offer-btn" id="offerButton" onclick="toggleBookingForm()" type="button">Request offer →</button><div class="booking-form" id="bookingForm">
+<input id="guestName" placeholder="Your name" type="text"/>
 <div class="dates-row">
-
-  <div class="date-field">
-
-    <label>
+<div class="date-field">
+<label>
       Check-in
     </label>
-
-    <input
-      type="date"
-      id="checkinDate"
-    >
-
-  </div>
-
-  <div class="date-field">
-
-    <label>
+<input id="checkinDate" type="date"/>
+</div>
+<div class="date-field">
+<label>
       Check-out
     </label>
-
-    <input
-      type="date"
-      id="checkoutDate"
-    >
-
-  </div>
-
+<input id="checkoutDate" type="date"/>
 </div>
-
+</div>
 <div class="guests-row">
-
-  <div class="counter-box">
-
-    <span>
+<div class="counter-box">
+<span>
       Adults
     </span>
-
-    <div class="counter-controls">
-
-      <button
-        type="button"
-        onclick="changeAdults(-1)"
-      >
+<div class="counter-controls">
+<button onclick="changeAdults(-1)" type="button">
         -
       </button>
-
-      <span id="adultsCount">
+<span id="adultsCount">
         1
       </span>
-
-      <button
-        type="button"
-        onclick="changeAdults(1)"
-      >
+<button onclick="changeAdults(1)" type="button">
         +
       </button>
-
-    </div>
-
-  </div>
-
-  <div class="counter-box">
-
-    <span>
+</div>
+</div>
+<div class="counter-box">
+<span>
       Children
     </span>
-
-    <div class="counter-controls">
-
-      <button
-        type="button"
-        onclick="changeChildren(-1)"
-      >
+<div class="counter-controls">
+<button onclick="changeChildren(-1)" type="button">
         -
       </button>
-
-      <span id="childrenCount">
+<span id="childrenCount">
         0
       </span>
-
-      <button
-        type="button"
-        onclick="changeChildren(1)"
-      >
+<button onclick="changeChildren(1)" type="button">
         +
       </button>
-
-    </div>
-
-  </div>
-
 </div>
-
+</div>
+</div>
 <div id="childrenAges"></div>
-
-<textarea
-  id="extraMessage"
-  placeholder="Extra details..."
-></textarea>
-
-<button
-  type="button"
-  class="whatsapp-btn"
-  onclick="sendWhatsApp()"
->
+<textarea id="extraMessage" placeholder="Extra details..."></textarea>
+<button class="whatsapp-btn" onclick="sendWhatsApp()" type="button">
   Send via WhatsApp
 </button>
-
 <div class="booking-safe-note">
   No payment required · You only send a request
 </div>
-
-</div>
-<div
-  class="description-box collapsed-description"
-  id="descriptionBox"
-></div>
-<button
-  class="description-see-more"
-  id="descriptionSeeMore"
-  onclick="toggleAccommodationDescription()"
->
+</div></section></aside></section><section class="editorial"><p class="eyebrow">01 / THE ESSENTIALS</p><h2>Everything for your stay</h2><div class="amenities-row" id="amenitiesRow"></div></section><section class="editorial"><p class="eyebrow">02 / A PLACE TO CALL HOME</p><h2>Discover the stay</h2><div class="about-grid"><div><div class="description-box collapsed-description" id="descriptionBox"></div><button class="description-see-more" id="descriptionSeeMore" onclick="toggleAccommodationDescription()">
   See more
-</button>
+</button></div><div class="connected-beach-card" id="connectedBeachCard">
+<div class="beach-card-content">
+<div class="beach-card-label">
+        Connected beach
+      </div>
+<h2 id="connectedBeachName"></h2>
+<p id="connectedBeachMeta"></p>
+<button id="openBeachBtn">
+        Explore this beach →
+      </button>
+</div>
+</div></div></section>
+
+
+
+
+
 
 
 <section class="stay-experience">
-
-  <div class="experience-header">
-
-    <div>
-      <div class="experience-kicker">
+<div class="experience-header">
+<div>
+<div class="experience-kicker">
         Your stay experience
       </div>
-
-      <h2 id="experienceTitle"></h2>
-
-      <p id="experienceSubtitle"></p>
-    </div>
-
-    <div class="experience-score">
-      <span id="experienceRating"></span>
-      <small>Stay score</small>
-    </div>
-
-  </div>
-
+<h2 id="experienceTitle"></h2>
+<p id="experienceSubtitle"></p>
+</div>
+<div class="experience-score">
+<span id="experienceRating"></span>
+<small>Stay score</small>
+</div>
+</div>
 <div class="experience-grid">
-
-  <div class="experience-card beach-bg">
-    <span>🏖️</span>
-    <h3>Your beach</h3>
-    <p id="smartBeach"></p>
-  </div>
-
-  <div class="experience-card sea-bg">
-    <span>🌊</span>
-    <h3>Sea mood</h3>
-    <p id="smartSea"></p>
-  </div>
-
-  <div class="experience-card costs-bg">
-    <span>💶</span>
-    <h3>Beach costs</h3>
-    <p id="smartCosts"></p>
-  </div>
-
-  <div class="experience-card ideal-bg">
-    <span>🌅</span>
-    <h3>Best for</h3>
-    <p id="smartIdeal"></p>
-  </div>
-
+<div class="experience-card beach-bg">
+<span>🏖️</span>
+<h3>Your beach</h3>
+<p id="smartBeach"></p>
+</div>
+<div class="experience-card sea-bg">
+<span>🌊</span>
+<h3>Sea mood</h3>
+<p id="smartSea"></p>
+</div>
+<div class="experience-card costs-bg">
+<span>💶</span>
+<h3>Beach costs</h3>
+<p id="smartCosts"></p>
+</div>
+<div class="experience-card ideal-bg">
+<span>🌅</span>
+<h3>Best for</h3>
+<p id="smartIdeal"></p>
+</div>
 </div>
 
-<div
-  class="stay-linked-section"
-  id="nearbyBeachBarsSection"
-  style="display:none;"
->
-  <h3>🏖️ You can go to the beach at</h3>
-  <div
-    class="linked-cards-row"
-    id="nearbyBeachBars"
-  ></div>
-</div>
 
-<div
-  class="stay-linked-section"
-  id="nearbyRestaurantsSection"
-  style="display:none;"
->
-  <h3>🍽️ You can eat at</h3>
-  <div
-    class="linked-cards-row"
-    id="nearbyRestaurants"
-  ></div>
-</div>
 
-<div
-  class="stay-linked-section"
-  id="nearbyPlacesSection"
-  style="display:none;"
->
-  <h3>🧭 You can visit</h3>
-  <div
-    class="linked-cards-row"
-    id="nearbyPlaces"
-  ></div>
+<div class="nearby-grid"><div class="stay-linked-section" id="nearbyBeachBarsSection" style="display:none;">
+<h3>🏖️ You can go to the beach at</h3>
+<div class="linked-cards-row" id="nearbyBeachBars"></div>
+</div><div class="stay-linked-section" id="nearbyRestaurantsSection" style="display:none;">
+<h3>🍽️ You can eat at</h3>
+<div class="linked-cards-row" id="nearbyRestaurants"></div>
+</div><div class="stay-linked-section" id="nearbyPlacesSection" style="display:none;">
+<h3>🧭 You can visit</h3>
+<div class="linked-cards-row" id="nearbyPlaces"></div>
+</div></div></section>
 </div>
-
-</section>
 </div>
-
-</div>
-
 <script>
 
   let galleryImages = [];
 let currentImageIndex = 0;
 let accommodationData = null;
+const requestedId = new URLSearchParams(location.search).get("id");
+const activeId = requestedId || "kate_app_perea";
+const standalone = location.protocol === "file:" && !requestedId;
+let offlinePreview = false;
+function notice(text){const el=document.getElementById("previewNotice");el.hidden=false;el.textContent=text;}
+
 async function loadAccommodation() {
 
 
 
-  const params =
-    new URLSearchParams(window.location.search);
-
-  const id =
-    params.get("id");
-
-  const response =
-    await fetch(
-      `https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/${id}/index.json`
-    );
-
-  const data =
-    await response.json();
-
+  const id = activeId;
+  let data;
+  try {const response=await fetch(`https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/${encodeURIComponent(id)}/index.json`,{signal:AbortSignal.timeout(7000)});if(!response.ok)throw Error("Stay unavailable");data=await response.json();}
+  catch(error){if(!standalone)throw error;offlinePreview=true;data={"id": "kate_app_perea", "beachSlug": "Perea Beach", "zone": "Thessaloniki", "titleEn": "Kate’s Apartment in Peraia", "category": "family_friendly", "rating": 9.8, "ratingScale": 10, "guests": 6, "bedrooms": 2, "bathrooms": 1, "sizeSqm": 55, "view": "Garden view", "distanceMetersOverride": 250, "pool": false, "petFriendly": false, "wifi": true, "parking": true, "airConditioning": true, "kitchen": true, "washer": true, "balcony": true, "bbq": false, "lat": 40.505993667651616, "lon": 22.92172165104457, "descriptionEn": "Sunny apartment • near the sea • ideal for families & groups\n\n🏖️ Approx. 300 m from the sea\n🌊 Beach within easy walking distance\n\n🏢 First-floor apartment\n\n🛏️ 2 bedrooms\n• 1 bedroom with double bed\n• 1 bedroom with two single beds\n\n🚿 1 modern bathroom with shower\n🛋️ Living room with sofa bed (double)\n🍽️ Fully equipped kitchen\n\n🌿 Outdoor space:\n• 2 spacious balconies\n• Outdoor furniture with shaded areas\n• Perfect for morning coffee or sunset drinks\n\n📶 Amenities:\n• Air conditioning\n• Washing machine\n• Dishwasher\n• Fresh bed linen & towels\n• Fully equipped with all essentials\n\n🚗 Private parking available\n\n🍽️ Restaurants, shops, and local points of interest nearby\n\n👨‍👩‍👧‍👦 Ideal for families with children or groups of friends seeking comfort, relaxation, and a touch of luxury in Peraia, Thessaloniki.", "images": ["https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/kate_app_perea/images/kate_app_perea.webp", "https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/kate_app_perea/images/kate_app_perea1.webp", "https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/kate_app_perea/images/kate_app_perea2.webp", "https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/kate_app_perea/images/kate_app_perea3.webp", "https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/kate_app_perea/images/kate_app_perea4.webp", "https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/kate_app_perea/images/kate_app_perea5.webp", "https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/accommodations/kate_app_perea/images/kate_app_perea6.webp"]};notice("Offline design preview · Saved property details. Photos and linked places require an internet connection. Enquiries are disabled.");}
+  if(standalone && !offlinePreview)notice("Local design preview · Live property data. Enquiry sending is disabled in this preview.");
+  document.title=(data.titleEn || "Stay")+" — Halkidiki Explorer";
     accommodationData = data;
     updateFavoriteButton();
 
-  loadStayExperience(data);
+  if(!offlinePreview)loadStayExperience(data);else {
+    document.getElementById("experienceTitle").textContent="Your stay around "+formatBeachName(data.beachSlug);
+    document.getElementById("experienceSubtitle").textContent="Linked beach information requires a connection.";
+    document.getElementById("experienceRating").textContent=data.rating;
+    for(const id of ["smartBeach","smartSea","smartCosts","smartIdeal"])document.getElementById(id).textContent="Available online";
+  }
     window.ownerPhone =
   data.phone;
 
@@ -543,7 +306,7 @@ async function loadAccommodation() {
 
   document.getElementById("category")
     .innerText =
-      data.category
+      (data.category || "Accommodation")
         .replaceAll("_", " ");
 
   document.getElementById("rating")
@@ -682,7 +445,7 @@ document.getElementById("openBeachBtn")
     data.view;
 
     document.getElementById("descriptionBox")
-  .innerHTML = data.descriptionEn
+  .innerHTML = (data.descriptionEn || "")
     .replace(/\n/g, "<br>");
 
 
@@ -732,16 +495,16 @@ amenities.forEach(item => {
   const gallery =
     document.getElementById("gallery");
 
-galleryImages = data.images;
+galleryImages = Array.isArray(data.images) ? data.images : [];
 
-  data.images.forEach(image => {
+  galleryImages.forEach((image,index) => {
 
     gallery.innerHTML += `
 
   <img
     src="${image}"
     alt="${data.titleEn}"
-    onclick="openImageModal(${data.images.indexOf(image)})"
+    onclick="openImageModal(${index})"
   >
 
 `;
@@ -750,7 +513,7 @@ galleryImages = data.images;
 
 }
 
-loadAccommodation();
+loadAccommodation().then(setupPhotoRail).catch(error=>{console.error(error);document.getElementById("loader").style.display="none";notice("Accommodation could not be loaded. Please check your connection and reopen the listing.");document.querySelector(".stay-main").hidden=true;document.querySelectorAll(".editorial,.stay-experience").forEach(el=>el.hidden=true);});
 
 let adults = 1;
 let children = 0;
@@ -764,6 +527,7 @@ function toggleBookingForm() {
     form.style.display === "flex"
       ? "none"
       : "flex";
+  document.getElementById("offerButton").setAttribute("aria-expanded",String(form.style.display==="flex"));
 
 }
 function scrollGallery(direction) {
@@ -775,7 +539,7 @@ function scrollGallery(direction) {
 
   gallery.scrollBy({
 
-    left: direction * 920,
+    left: direction * gallery.clientWidth,
 
     behavior: "smooth"
 
@@ -833,6 +597,9 @@ function renderChildrenAges() {
 
 
 async function sendWhatsApp() {
+  if(standalone || offlinePreview){alert("Enquiry sending is disabled in the local preview.");return;}
+  if(!window.ownerPhone){alert("Contact information is unavailable.");return;}
+
 
   const name =
     document.getElementById("guestName").value;
@@ -953,7 +720,7 @@ async function shareAccommodation() {
     params.get("id");
 
   const shareUrl =
-`https://halkidikiexplorer.com/share/${id}.html?v=${Date.now()}`;
+`https://halkidikiexplorer.com/share/${id || activeId}.html?v=${Date.now()}`;
 
   if (navigator.share) {
 
@@ -1033,7 +800,8 @@ async function loadStayExperience(data) {
   const beachImage =
     `https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/beaches/${matchedBeach.id}/images/${beachData.images[0]}`;
 
-  document.querySelector(".stay-experience")
+  document.getElementById("connectedBeachCard").style.backgroundImage = `url("${beachImage}")`;
+   document.querySelector(".stay-experience")
     .style.backgroundImage =
       `linear-gradient(
         rgba(7,17,31,0.72),
@@ -1369,6 +1137,7 @@ function formatBeachName(value) {
     .replace(/\b\w/g, char => char.toUpperCase());
 }
 function openImageModal(index) {
+  if(!galleryImages.length)return;
 
   currentImageIndex = index;
 
@@ -1525,62 +1294,44 @@ function updateFavoriteButton() {
 }
 
 
+
+function setupPhotoRail(){const g=document.getElementById("gallery"),thumbs=document.getElementById("photoThumbs"),count=document.getElementById("photoCounter");
+ if(!galleryImages.length){g.innerHTML='<div class="gallery-empty">No photos available</div>';document.querySelectorAll(".gallery-arrow,.photo-tools").forEach(el=>el.hidden=true);return;}
+ const update=()=>{const i=Math.min(galleryImages.length-1,Math.max(0,Math.round(g.scrollLeft/Math.max(1,g.clientWidth))));currentImageIndex=i;count.textContent=`${i+1} / ${galleryImages.length}`;[...thumbs.children].forEach((el,j)=>el.classList.toggle("active",j===i));};
+ galleryImages.forEach((url,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",`Photo ${i+1}`);const img=document.createElement("img");img.src=url;img.alt="";b.append(img);b.onclick=()=>g.scrollTo({left:i*g.clientWidth,behavior:"smooth"});thumbs.append(b);});
+ const placeholder="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#dce8df"/><text x="50%" y="50%" text-anchor="middle" fill="#607477" font-family="Arial" font-size="20">Photo unavailable offline</text></svg>');
+ [...g.querySelectorAll("img"),...thumbs.querySelectorAll("img")].forEach(im=>{const fail=()=>{im.onerror=null;im.src=placeholder;im.classList.add("image-unavailable")};im.onerror=fail;if(im.complete&&!im.naturalWidth)fail();});
+ g.addEventListener("scroll",update,{passive:true});update();
+}
+document.addEventListener("keydown",e=>{if(!document.getElementById("imageModal").classList.contains("active"))return;if(e.key==="Escape")closeImageModal();if(e.key==="ArrowLeft")changeModalImage(-1);if(e.key==="ArrowRight")changeModalImage(1);});
 </script>
-
 <footer class="site-footer">
-
-  <div class="footer-left">
+<div class="footer-left">
     © 2026 Halkidiki Explorer. All rights reserved.
   </div>
-
-  <div class="footer-right">
-
-    <a href="privacy.html">
+<div class="footer-right">
+<a href="privacy.html">
       Privacy Policy
     </a>
-
-    <a href="terms.html">
+<a href="terms.html">
       Terms of Use
     </a>
-
-    <a href="#">
+<a href="#">
       Facebook
     </a>
-
-  </div>
-
+</div>
 </footer>
-<div id="imageModal" class="image-modal">
-
-  <button
-    class="image-close"
-    onclick="closeImageModal()"
-  >
+<div class="image-modal" id="imageModal">
+<button class="image-close" onclick="closeImageModal()">
     ✕
   </button>
-
-  <button
-    class="image-nav image-prev"
-    onclick="changeModalImage(-1)"
-  >
+<button class="image-nav image-prev" onclick="changeModalImage(-1)">
     ‹
   </button>
-
-  <img
-    id="modalImage"
-    class="modal-image"
-    src=""
-    alt=""
-  >
-
-  <button
-    class="image-nav image-next"
-    onclick="changeModalImage(1)"
-  >
+<img alt="" class="modal-image" id="modalImage" src=""/>
+<button class="image-nav image-next" onclick="changeModalImage(1)">
     ›
   </button>
-
 </div>
 </body>
-
 </html>
