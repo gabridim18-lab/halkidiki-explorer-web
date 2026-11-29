@@ -3448,3 +3448,114 @@ body {
     height: 170px;
   }
 }
+
+/* 2027 — restrained refresh, scoped to the existing public place template. */
+.place-page-premium {
+  --place-accent: #925033;
+  --place-accent-dark: #713e29;
+  --place-soft: #f7eee7;
+  --place-border: #e8d9cf;
+  --place-ink: #2f2926;
+  --place-muted: #64564e;
+  --place-surface: #fffdfa;
+  max-width: 980px;
+  color: var(--place-ink);
+  background: var(--place-surface);
+}
+.place-page-premium.beach-bar-page {
+  --place-accent: #126a87;
+  --place-accent-dark: #104c63;
+  --place-soft: #eaf5f8;
+  --place-border: #d3e6ec;
+  --place-ink: #173c4b;
+  --place-muted: #4a6370;
+  --place-surface: #fbfdfe;
+  background: var(--place-surface);
+}
+.place-page-premium .premium-hero {border-radius:0 0 18px 18px;box-shadow:none;}
+.place-page-premium .premium-main-card {
+  margin: 14px 18px 0; padding: 24px; border-radius: 18px;
+  border: 1px solid var(--place-border); border-top: 4px solid var(--place-accent);
+  background: #fff; color: var(--place-ink); box-shadow: none;
+}
+.place-page-premium .hero-title-block {min-width:0;}
+.place-page-premium .hero-title-block h1 {color:var(--place-ink);font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(28px,4vw,40px);overflow-wrap:anywhere;}
+.place-page-premium .hero-subtitle {color:var(--place-muted);font-weight:600;}
+.place-page-premium .hero-favorite-btn {background:var(--place-soft);color:var(--place-accent);border:1px solid var(--place-border);}
+.place-page-premium .hero-favorite-btn.active {color:#b62953;background:#fff0f3;}
+.place-page-premium .premium-meta-line span {background:var(--place-soft);color:var(--place-accent-dark);font-weight:700;}
+.place-page-premium .hero-beach-line {color:var(--place-accent-dark);text-decoration:underline;text-underline-offset:3px;}
+.place-page-premium .today-card {background:var(--place-soft);border:1px solid var(--place-border);border-radius:12px;}
+.place-page-premium .today-card small,.place-page-premium .today-card strong,.place-page-premium .today-card > span {color:var(--place-accent-dark);}
+.place-page-premium .premium-hours-list {background:var(--place-soft);border-radius:12px;}
+.place-page-premium .hero-info-card .hours-row {border-color:var(--place-border);}
+.place-page-premium .hero-info-card .hours-day,.place-page-premium .hero-info-card .hours-time {color:var(--place-ink);}
+.place-page-premium .premium-cta-section {grid-template-columns:repeat(2,minmax(0,1fr));}
+.place-page-premium .premium-cta-section > :only-child {grid-column:1/-1;}
+.place-page-premium .premium-book-btn,.place-page-premium .premium-menu-btn {min-width:0;min-height:48px;border-radius:12px;box-shadow:none;letter-spacing:0;}
+.place-page-premium .premium-book-btn {background:var(--place-accent);color:#fff;}
+.place-page-premium .premium-book-btn::before {display:none;}
+.place-page-premium .premium-menu-btn {color:var(--place-accent-dark);border:1px solid var(--place-border);background:#fff;}
+.place-page-premium .take-me-there-btn {background:var(--place-soft);color:var(--place-accent-dark);border:1px solid var(--place-border);border-radius:12px;min-height:54px;box-shadow:none;}
+.place-page-premium .take-me-there-btn svg {color:inherit;}
+.place-page-premium .section-title,.place-page-premium .beach-day-header h2 {font-family:Georgia,'Times New Roman',serif;color:var(--place-ink);font-weight:700;overflow-wrap:anywhere;}
+.place-page-premium .place-description {color:var(--place-muted);}
+.place-page-premium .see-more-btn,.place-page-premium .beach-day-header span {color:var(--place-accent-dark);}
+.place-page-premium .premium-experience {margin:24px 18px;padding:22px;border-radius:18px;background:var(--place-soft)!important;box-shadow:none;color:var(--place-ink);}
+.place-page-premium .premium-experience::before {display:none;}
+.place-page-premium .experience-header {background:transparent;padding:0;}
+.place-page-premium .experience-header h2 {font-family:Georgia,'Times New Roman',serif;color:var(--place-ink);font-weight:700;}
+.place-page-premium .experience-kicker {color:var(--place-accent-dark);}
+.place-page-premium .experience-header p {color:var(--place-muted);}
+.place-page-premium .experience-score {border:1px solid var(--place-border);color:var(--place-accent-dark);box-shadow:none;}
+.place-page-premium .premium-experience-card {min-height:220px;border-radius:14px;box-shadow:none;}
+.place-page-premium .beach-day-card {min-height:240px;border-radius:16px;box-shadow:none;}
+.place-page-premium .beach-day-content {position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:inherit;}
+.place-page-premium .beach-day-kicker {align-self:flex-start;}
+.place-page-premium .info-list-card {border-radius:12px;border:1px solid var(--place-border);box-shadow:none;}
+.place-page-premium .info-list-card h3 {color:var(--place-accent-dark);}
+.place-page-premium .info-list-card p {color:var(--place-muted);}
+.place-page-premium .premium-connected-section {margin-top:24px;}
+.place-page-premium .connected-beach-link {display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);border-radius:16px;overflow:hidden;text-decoration:none;background:#fff;border:1px solid var(--place-border);color:var(--place-ink);min-height:150px;}
+.place-page-premium .connected-beach-link.no-beach-photo {grid-template-columns:1fr;}
+.place-page-premium .connected-beach-media {position:relative;min-width:0;min-height:150px;background:var(--place-soft);}
+.place-page-premium .connected-beach-media img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.place-page-premium .connected-beach-copy {min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px;}
+.place-page-premium .connected-beach-copy small {font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--place-accent-dark);}
+.place-page-premium .connected-beach-copy h2 {font:700 clamp(23px,3vw,34px)/1.12 Georgia,'Times New Roman',serif;margin:0;overflow-wrap:anywhere;}
+.place-page-premium .connected-beach-meta {font-size:13px;color:var(--place-muted);line-height:1.4;}
+.place-page-premium .connected-beach-open {color:var(--place-accent-dark);font-size:14px;font-weight:800;}
+.place-page-premium .place-owner-footer {background:var(--place-accent-dark);}
+.place-page-premium a:focus-visible,.place-page-premium button:focus-visible {outline:3px solid #0984c6;outline-offset:3px;}
+@media(max-width:768px) {
+  .place-page-premium .premium-hero {border-radius:0;}
+  .place-page-premium .premium-main-card {margin:10px 12px 0!important;padding:14px!important;border-radius:14px!important;}
+  .place-page-premium .hero-title-block h1 {font-size:26px!important;line-height:1.1!important;}
+  .place-page-premium .hero-subtitle,.place-page-premium .hero-beach-line {font-size:13px!important;line-height:1.35!important;}
+  .place-page-premium .premium-meta-line span {font-size:12px!important;}
+  .place-page-premium .today-card {border-radius:12px!important;}
+  .place-page-premium .today-card small {font-size:11px!important;}
+  .place-page-premium .premium-book-btn,.place-page-premium .premium-menu-btn {font-size:13px!important;border-radius:12px!important;}
+  .place-page-premium .take-me-there-btn {border-radius:12px!important;}
+  .place-page-premium .premium-experience {border-radius:14px!important;}
+  .place-page-premium .premium-experience-grid,.place-page-premium .beach-day-grid,.place-page-premium .info-list-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  .place-page-premium .premium-experience-card {min-height:176px!important;padding:12px!important;border-radius:12px!important;}
+  .place-page-premium .premium-experience-card span {position:relative;top:auto!important;left:auto!important;font-size:21px!important;}
+  .place-page-premium .premium-experience-card h3 {font-size:15px!important;overflow-wrap:anywhere;}
+  .place-page-premium .premium-experience-card p {font-size:12px!important;line-height:1.35!important;overflow-wrap:anywhere;}
+  .place-page-premium .beach-day-card {min-height:190px!important;border-radius:12px!important;}
+  .place-page-premium .beach-day-content {padding:12px!important;}
+  .place-page-premium .beach-day-big {font-size:19px!important;overflow-wrap:anywhere;}
+  .place-page-premium .beach-day-card p {font-size:12px!important;line-height:1.35!important;overflow-wrap:anywhere;}
+  .place-page-premium .info-list-card {padding:12px!important;border-radius:12px!important;min-width:0;overflow-wrap:anywhere;}
+  .place-page-premium .info-list-card p {font-size:12px!important;}
+  .place-page-premium .connected-beach-link {grid-template-columns:minmax(0,40%) minmax(0,60%);min-height:136px;}
+  .place-page-premium .connected-beach-media {min-height:136px;}
+  .place-page-premium .connected-beach-copy {padding:12px;gap:5px;}
+  .place-page-premium .connected-beach-copy h2 {font-size:22px;}
+  .place-page-premium .connected-beach-open {font-size:13px;}
+  .place-page-premium .connected-beach-meta {font-size:12px;}
+}
+@media(max-width:350px) {
+  .place-page-premium .premium-experience-grid,.place-page-premium .beach-day-grid {grid-template-columns:1fr;}
+}

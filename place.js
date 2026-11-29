@@ -39,20 +39,23 @@ async function loadPlace() {
 try {
   const beachesResponse = await fetch(BEACHES_INDEX);
   const beaches = await beachesResponse.json();
-
-  const beach = beaches.find(item =>
-    item.slug === place.beachSlug ||
-    item.id === place.beachSlug
-  );
+  const slug = normalizeConnectedBeach(place.beachSlug);
+  const beach = slug && Array.isArray(beaches) ? beaches.find(item =>
+    [item.id, item.slug, item.name?.en, item.name?.ro, typeof item.name === "string" ? item.name : ""]
+      .some(value => normalizeConnectedBeach(value) === slug)
+  ) : null;
 
   if (beach) {
-    place.connectedBeachHeroImage =
-      beach.preview ||
-      beach.previewImage ||
-      beach.heroImage ||
-      beach.image ||
-      (beach.images && beach.images[0]) ||
-      "";
+    place.connectedBeachId = beach.id || beach.slug;
+    place.connectedBeachName = typeof beach.name === "string" ? beach.name :
+      beach.name?.[lang] || beach.name?.en || beach.name?.ro || formatBeachName(place.beachSlug);
+    place.connectedBeachZone = beach.zone || "";
+    place.connectedBeachRating = beach.rating;
+    const photo = beach.preview || beach.previewImage || beach.heroImage || beach.image || beach.images?.[0] || "";
+    if (typeof photo === "string" && photo) {
+      place.connectedBeachHeroImage = /^https?:\/\//i.test(photo) ? photo :
+        `https://raw.githubusercontent.com/gabridim18-lab/halkidiki-data/main/data/beaches/${encodeURIComponent(place.connectedBeachId)}/images/${encodeURIComponent(photo.replace(/^images\//, ""))}`;
+    }
   }
 } catch (error) {
   console.warn("Beach preview not loaded", error);
@@ -492,22 +495,18 @@ function renderPracticalInfo(place, usedGroups = new Set()) {
     `).join("");
 }
 
-function getConnectedBeachStyle(place) {
-  const image =
-    place.connectedBeachHeroImage ||
-    place.beachHeroImage ||
-    place.beachImage ||
-    place.heroImage ||
-    (place.images || [])[0] ||
-    "";
-
-  if (!image) return "";
-
-  return `
-    background-image:
-      linear-gradient(135deg, rgba(0,119,255,0.72), rgba(0,198,255,0.36)),
-      url('${image}')
-  `;
+function normalizeConnectedBeach(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function connectedBeachHref(place) {
+  return `${placeRootPrefix()}beach.html?id=${encodeURIComponent(place.connectedBeachId || normalizeConnectedBeach(place.beachSlug))}`;
+}
+function placeRootPrefix() {
+  return /^\/place\//.test(window.location.pathname) ? "/" : "";
+}
+function escapePlaceMarkup(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 
 function renderPlace(place) {
@@ -532,7 +531,7 @@ const beachDayCards = buildBeachDayCards(place);
 
       <section class="place-hero premium-hero">
         <div class="hero-floating-actions">
-          <a href="index.html" class="hero-floating-btn" aria-label="Back">
+          <a href="${placeRootPrefix()}index.html" class="hero-floating-btn" aria-label="Back">
             ←
           </a>
 
@@ -586,8 +585,8 @@ const beachDayCards = buildBeachDayCards(place);
         </div>
 
         ${place.beachSlug ? `
-          <a href="beach.html?id=${place.beachSlug}" class="hero-beach-line">
-            Near ${formatBeachName(place.beachSlug)}
+          <a href="${connectedBeachHref(place)}" class="hero-beach-line">
+            ${lang === "ro" ? "Aproape de" : "Near"} ${escapePlaceMarkup(place.connectedBeachName || formatBeachName(place.beachSlug))}
           </a>
         ` : ""}
 
@@ -759,23 +758,15 @@ ${place.type !== "beach_bar" ? `
 
       ${place.beachSlug ? `
         <section class="stay-hero-panel premium-connected-section">
-          <div class="connected-beach-card premium-connected-beach-card" style="${getConnectedBeachStyle(place)}">
-            <div class="beach-card-content">
-              <div class="beach-card-label">
-                Connected Beach
-              </div>
-
-              <h2>${formatBeachName(place.beachSlug)}</h2>
-
-              <p>
-                This place is connected with ${formatBeachName(place.beachSlug)} inside Halkidiki Explorer.
-              </p>
-
-              <button onclick="window.location.href='beach.html?id=${place.beachSlug}'">
-                View Beach
-              </button>
+          <a class="connected-beach-link ${place.connectedBeachHeroImage ? "" : "no-beach-photo"}" href="${connectedBeachHref(place)}">
+            ${place.connectedBeachHeroImage ? `<div class="connected-beach-media"><img src="${escapePlaceMarkup(place.connectedBeachHeroImage)}" alt="${escapePlaceMarkup(place.connectedBeachName || formatBeachName(place.beachSlug))}" loading="lazy" onerror="this.parentElement.parentElement.classList.add('no-beach-photo');this.parentElement.remove()"></div>` : ""}
+            <div class="connected-beach-copy">
+              <small>${lang === "ro" ? "Descoperă plaja" : "Discover the beach"}</small>
+              <h2>${escapePlaceMarkup(place.connectedBeachName || formatBeachName(place.beachSlug))}</h2>
+              ${place.connectedBeachZone || place.connectedBeachRating ? `<div class="connected-beach-meta">${escapePlaceMarkup([place.connectedBeachZone, place.connectedBeachRating ? `★ ${place.connectedBeachRating}/5` : ""].filter(Boolean).join(" · "))}</div>` : ""}
+              <span class="connected-beach-open">${lang === "ro" ? "Vezi plaja" : "Explore this beach"} →</span>
             </div>
-          </div>
+          </a>
         </section>
       ` : ""}
 
