@@ -737,6 +737,104 @@
         flex-direction: column;
       }
     }
+  
+    /* Mobile V2: normal document flow, no filters over accommodation cards. */
+    @media (max-width: 768px) {
+      .page-topbar,
+      .filters-shell {
+        position: static;
+        top: auto;
+        z-index: auto;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .page-topbar {
+        min-height: 48px;
+        padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+        background: #fff;
+      }
+      .accommodation-hero {
+        padding: 21px 0 16px;
+        text-align: left;
+      }
+      .accommodation-hero .eyebrow { margin-bottom: 6px; }
+      .accommodation-hero h1 {
+        font-size: clamp(32px, 8.8vw, 48px);
+        line-height: 1.03;
+      }
+      .accommodation-hero p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .filters-shell {
+        background: #fff;
+        padding: 9px;
+        border-radius: 17px;
+        box-shadow: 0 4px 16px rgba(23,68,98,.07);
+        margin-bottom: 12px;
+      }
+      .filters-bar { gap: 6px; }
+      .filters-bar .search-input {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        min-width: 0;
+        font-size: 16px; /* Prevent Safari's input auto-zoom. */
+      }
+      #guestsSelect { grid-row: 2; grid-column: 1; }
+      #zoneSelect { grid-row: 2; grid-column: 2; }
+      #poolFilter { grid-row: 3; grid-column: 1; }
+      #petFilter { grid-row: 3; grid-column: 2; }
+      #distanceSelect { grid-row: 4; grid-column: 1 / -1; }
+      .search-input, .zone-dropdown, .filter-pill {
+        min-height: 44px;
+        border-radius: 11px;
+      }
+      .zone-dropdown { font-size: 16px; padding: 0 8px; text-overflow: ellipsis; }
+      .filter-pill { padding-inline: 5px; }
+      .results-meta { font-size: 11px; gap: 8px; }
+      .home-stay-card {
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(16,45,80,.11);
+      }
+      .home-stay-main { height: clamp(205px, 64vw, 270px); }
+      .home-stay-thumbs { height: clamp(85px, 26vw, 108px); }
+      .home-stay-logo { width: 48px; height: 48px; }
+      .home-stay-title { font-size: 21px; }
+      .home-stay-content { padding: 12px 12px 14px; }
+      .home-stay-place-row { padding-bottom: 9px; gap: 7px; }
+      .home-stay-category { border-radius: 10px; }
+      .home-stay-facts { margin-top: 9px; border-radius: 12px; }
+      .home-stay-fact {
+        flex-direction: column-reverse;
+        gap: 3px;
+        padding: 8px 3px;
+        white-space: normal;
+      }
+      .home-stay-fact strong { font-size: 18px; }
+      .home-stay-fact span {
+        font-size: 11px;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+      }
+      .home-stay-distance { margin-top: 8px; padding: 9px 10px; font-size: 12px; }
+      .home-stay-action { margin-top: 10px; box-shadow: none; }
+      .nav-arrow {
+        top: calc(10px + clamp(205px, 64vw, 270px) / 2);
+        width: 40px;
+        height: 40px;
+        touch-action: manipulation;
+      }
+      .nav-arrow:disabled { visibility: hidden; }
+      .site-footer { padding-top: 20px; }
+    }
+    @media (hover: none) and (max-width: 768px) {
+      .home-stay-card:hover { transform: none; }
+      .home-stay-card:hover .home-stay-main > img:first-child,
+      .home-stay-card:hover .home-stay-thumb img { transform: none; }
+    }
+
   </style>
 </head>
 
@@ -1470,7 +1568,7 @@
           : 380;
 
       cardsContainer.scrollBy({
-        left: direction * (cardWidth + 22),
+        left: direction * (cardWidth + (parseFloat(getComputedStyle(cardsContainer).columnGap) || 0)),
         behavior: "smooth"
       });
     }
