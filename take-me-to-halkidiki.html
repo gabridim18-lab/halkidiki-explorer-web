@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0a6f87" />
-  <title>Take me to Halkidiki — V16</title>
+  <title>Take me to Halkidiki — V17</title>
 
   <style>
     :root {
@@ -3078,7 +3078,48 @@
       .style-note { display: none; }
     }
 
-  </style>
+  
+/* V17 — stable mobile wizard + Riviera itinerary */
+.experience{height:100vh;height:100dvh;min-height:0}
+.screen{min-height:0}
+.primary-button{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 23px;border:1px solid #fff9;border-radius:999px;background:#fff;color:#123e49;font-weight:850;font-size:14px;cursor:pointer;text-align:center;box-shadow:0 7px 25px #0002}
+.primary-button:disabled{opacity:.42;cursor:default}
+.period-heading h2,.party-heading h2,.style-heading h2{margin:0}
+.period-stage,.party-layout,.style-grid{min-height:0;min-width:0}
+.period-stage{isolation:isolate;overflow:hidden;transform:none}
+.period-footer,.party-footer,.style-footer{position:relative;z-index:5;min-width:0}
+.finding-shell{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1.1fr) minmax(0,1.55fr) auto;gap:12px;justify-items:center;align-items:center;width:min(760px,100%)}
+.finding-top{margin:0;align-self:center;min-width:0}.finding-title{font-size:clamp(28px,5vw,62px);line-height:1.04}.finding-subtitle{margin:9px auto 0}
+.finding-visual{margin:0;width:100%;height:100%;min-height:0;perspective:none;max-height:340px;isolation:isolate}
+.finding-card,.finding-card.pos-0,.finding-card.pos-1,.finding-card.pos-2,.finding-card.pos-3{inset:0 auto auto 50%;top:50%;width:min(88%,480px);height:100%;max-height:310px;transform:translate(-50%,-50%);filter:none;opacity:0;z-index:1;transition:opacity .55s ease;pointer-events:none}
+.finding-card.pos-0{opacity:1;z-index:2}.finding-status{width:min(480px,88%);margin:0 auto;align-self:end}.finding-ready{display:block;width:100%;margin:12px auto 0;visibility:hidden;opacity:0;pointer-events:none}.finding-ready.show{visibility:visible;opacity:1;pointer-events:auto;animation:none}.finding-ready .primary-button{width:100%;margin:0 auto}
+.match-screen{background:#f6f5ef;color:#163c40;scroll-behavior:auto}.match-screen .match-topbar{position:sticky;top:0;background:#f6f5ef;color:#163c40;border-bottom:1px solid #dce2d8;padding: max(9px,env(safe-area-inset-top)) 24px 9px;pointer-events:auto}.match-brand{text-shadow:none}.match-back{color:#086f70;background:#e5eee5;border:1px solid #cddbd1;min-height:38px}
+.match-screen .story-section{width:min(1160px,100%);margin:0 auto;padding:24px 24px 0;background:none;color:#163c40;min-height:0;display:block;overflow:visible}.match-screen .light-section-inner{width:100%;min-width:0}.match-screen h2,.match-screen h3{font:normal clamp(27px,4vw,43px)/1.07 Georgia,serif;letter-spacing:-.035em;color:#163c40;margin:0 0 10px;overflow-wrap:anywhere}.match-screen .section-kicker{color:#086f70;margin:0 0 6px;font-size:10px;letter-spacing:.13em}.trip-intro{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.trip-intro h2{margin:0}.trip-summary{font-size:12px;color:#607477;font-weight:700;text-align:right}.trip-panel{background:#fff;border:1px solid #dce2d8;border-radius:20px;overflow:hidden;padding:15px;min-width:0}.stay-grid,.trip-beach-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:18px}.stay-gallery,.trip-beach-gallery{position:relative;min-height:0!important;height:auto!important;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:14px!important;background:#dce7df;box-shadow:none!important;touch-action:pan-y}.stay-slide.active{pointer-events:auto}.stay-copy{min-width:0}.stay-facts,.stay-facts.is-rich{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 0}.stay-fact{min-height:40px;padding:6px;gap:5px;font-size:11px;box-shadow:none;background:#eef3ed;border:0;border-radius:8px;overflow-wrap:anywhere}.stay-fact-icon{width:24px;height:24px;flex-basis:24px;font-size:11px;border-radius:6px}.match-actions,.end-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 0}.match-action{width:100%;min-height:46px;padding:8px 10px;border-radius:10px;font-size:11px;letter-spacing:0;text-transform:none;white-space:normal;line-height:1.2}.match-action.primary{background:#086f70;border-color:#086f70}.trip-down{display:flex;justify-content:center;align-items:center;gap:7px;color:#086f70;font-size:12px;font-weight:800;text-decoration:none;padding:15px 0 0;text-align:center}.trip-beach-copy{min-width:0}.trip-beach-copy p{font-size:14px;color:#607477;margin:4px 0 10px;line-height:1.45}.beach-facts,.inline-chips{margin:9px 0;gap:5px}.fact-pill,.inline-chip{background:#e5eee5;border:0;color:#163c40;padding:6px 9px;font-size:11px;backdrop-filter:none}.beach-ideal-block{margin:9px 0}.beach-detail-label{color:#607477;margin-bottom:5px}.beach-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0;max-width:none}.beach-detail-card{min-height:0;background:#f3f5ef;border:0;border-radius:9px;padding:9px;backdrop-filter:none}.beach-detail-card span{color:#607477;font-size:10px;letter-spacing:0}.beach-detail-card strong{color:#163c40;font-size:13px;overflow-wrap:anywhere}.trip-link{display:inline-flex;align-items:center;min-height:40px;color:#086f70;font-size:13px;font-weight:800;text-decoration:none}.trip-heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.trip-heading-row h3{margin:0}.trip-carousel-controls{display:flex;gap:5px;align-items:center;flex-shrink:0}.trip-carousel-controls button{border:1px solid #cedbd2;background:#fff;color:#086f70;width:40px;height:40px;border-radius:50%;font-size:24px;cursor:pointer}.trip-carousel-controls button:disabled{opacity:.35}.trip-count{font-size:11px;color:#607477}.trip-carousel{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:12px;margin:0;padding:0 0 6px;scrollbar-width:thin;scrollbar-color:#b1c8bd transparent}.trip-carousel .beach-bar-card{flex:0 0 100%;min-width:0;scroll-snap-align:start;border-radius:16px;box-shadow:none;border:1px solid #dce2d8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#fff}.trip-carousel .beach-bar-media{width:100%;aspect-ratio:16/10;min-height:0;background:#dce7df;position:relative;overflow:hidden}.trip-carousel .beach-bar-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.trip-carousel .beach-bar-body{padding:16px;min-width:0}.trip-carousel h4{font:normal 27px/1.1 Georgia,serif;overflow-wrap:anywhere}.trip-carousel .restaurant-meta{margin:9px 0;gap:5px}.trip-carousel .restaurant-meta span{font-size:11px;padding:5px 8px;background:#eef3ed;border:0}.trip-carousel .trip-description{font-size:13px;color:#607477;line-height:1.4;margin:8px 0}.trip-preview{font-size:11px;color:#607477;margin:9px 0 0}.trip-empty{font-size:13px;color:#607477;padding:12px;background:#e5eee5;border-radius:10px}.experience-end{width:min(1112px,calc(100% - 48px));margin:28px auto 24px;border-radius:18px;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:#163c40}.experience-end h3{color:#fff;font-size:clamp(25px,4vw,37px)}.experience-end p{margin:9px auto;font-size:13px}.end-actions{max-width:760px;margin:16px auto 0}.end-actions .match-action{color:#fff}.end-actions .match-action.primary{color:#163c40;background:#fff}.trip-demo{padding:8px 12px;background:#eee5d6;color:#604a2d;font-size:12px;border-radius:8px;margin-bottom:9px}.match-screen [hidden]{display:none!important}
+@media(max-width:780px){
+ .experience{height:100vh;height:100dvh}.period-screen,.party-screen,.style-screen{padding:calc(max(8px,env(safe-area-inset-top)) + 27px) 12px calc(max(10px,env(safe-area-inset-bottom)) + 38px);gap:8px;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}.period-heading,.party-heading,.style-heading{padding:0 4px;align-self:start}.period-kicker,.party-kicker,.style-kicker{font-size:9px;margin:0 0 4px}.period-heading h2,.party-heading h2,.style-heading h2{font-size:clamp(23px,7vw,34px);line-height:1.04}.period-heading p,.party-heading p,.style-heading p{display:none}.period-stage{align-items:flex-start;padding:0 0 19px;perspective:1100px}.period-deck{height:100%;max-height: min(36dvh,290px);width:100%;align-self:start}.period-card{width:min(62vw,250px);height:min(32dvh,255px);max-height:calc(100% - 12px);margin-left:calc(min(62vw,250px)/-2);margin-top:0;top:7px;border-radius:20px}.period-copy{padding:12px 13px}.period-name{font-size:clamp(23px,8vw,33px)}.period-tagline{font-size:11px;margin-top:5px}.period-number{font-size:9px;margin-bottom:4px}.swipe-cue{top:auto;bottom:2px}.period-footer{padding:0;gap:3px}.choose-period,.party-continue,.style-continue{min-height:46px;width:100%;min-width:0}.period-position{font-size:10px}.back-step,.party-screen .back-step,.style-screen .back-step,.progress-mark,.style-screen .progress-mark{bottom:max(5px,env(safe-area-inset-bottom));padding:5px 0;min-height:26px}.party-layout{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;align-items:stretch;gap:8px;overflow:auto;max-height:100%}.party-visual{min-height:0;height:100%;max-height:min(28dvh,235px);border-radius:18px;align-self:start}.party-story{left:12px;right:12px;bottom:12px}.party-story strong{font-size:clamp(23px,7vw,35px)}.party-story p{display:none}.party-type-label{font-size:8px;margin-bottom:4px}.party-controls{gap:7px;align-self:end}.traveler-counter{padding:9px 6px;border-radius:13px}.counter-label{margin-bottom:5px}.counter-row{grid-template-columns:40px minmax(0,1fr) 40px;gap:3px}.counter-button{width:40px;height:40px}.counter-value{font-size:33px}.counter-word{font-size:8px;margin-top:4px}.party-footer{padding:0}.style-grid{height:100%;max-height:none;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;overflow:auto;padding:0;align-self:start;max-height: min(45dvh,360px)}.style-card,.style-card:nth-child(1){border-radius:12px;min-height:0!important}.style-copy,.style-card:nth-child(1) .style-copy{padding:8px}.style-name,.style-card:nth-child(1) .style-name{font-size:clamp(16px,5vw,24px);line-height:1}.style-selected-mark{top:5px;right:5px;font-size:8px}.style-footer{gap:4px;padding:0}.style-note{display:block;font-size:9px}.finding-screen{padding:calc(max(8px,env(safe-area-inset-top)) + 28px) 12px calc(max(12px,env(safe-area-inset-bottom)) + 12px)}.finding-shell{gap:8px;grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) auto}.finding-title{font-size:clamp(26px,8vw,39px)}.finding-subtitle{font-size:12px;width:100%}.finding-visual{max-height:240px}.finding-card,.finding-card.pos-0,.finding-card.pos-1,.finding-card.pos-2,.finding-card.pos-3{width:88%;height:100%;border-radius:18px}.finding-status{width:88%}.finding-ready{width:100%}.finding-ready .primary-button{min-height:46px}.match-screen .match-topbar{padding-inline:12px}.match-screen .story-section{padding:16px 12px 0}.trip-intro{align-items:flex-start;margin-bottom:8px}.trip-intro h2{font-size:26px}.trip-summary{font-size:10px;max-width:42%}.trip-panel{padding:9px;border-radius:14px}.stay-grid,.trip-beach-grid{grid-template-columns:1fr;gap:11px}.stay-gallery,.trip-beach-gallery{aspect-ratio:16/10;max-height:240px}.match-screen h3{font-size:27px;margin-bottom:7px}.stay-facts,.stay-facts.is-rich{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.stay-fact{min-height:34px;font-size:11px}.match-actions,.end-actions{grid-template-columns:1fr 1fr}.match-actions .primary,.end-actions .primary{grid-column:1/-1}.match-action{min-height:44px;font-size:11px}.trip-down{padding:11px 0 0}.beach-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.beach-detail-card{padding:7px}.beach-detail-card strong{font-size:12px}.trip-carousel .beach-bar-card{display:flex;flex-direction:column;align-items:stretch;flex-basis:100%}.trip-carousel .beach-bar-media{aspect-ratio:16/9;max-height:210px}.trip-carousel .beach-bar-body{padding:11px}.trip-carousel h4{font-size:24px}.trip-carousel-controls button{width:36px;height:36px}.experience-end{width:calc(100% - 24px);padding:19px 13px calc(19px + env(safe-area-inset-bottom));margin:20px auto}.experience-end h3{font-size:26px}.trip-carousel{margin:0;gap:8px}.gallery-arrow{width:38px;height:38px}.gallery-count,.gallery-swipe-hint{padding:5px 8px;font-size:9px}}
+@media(max-width:780px) and (max-height:580px){.period-screen,.party-screen,.style-screen{gap:5px;padding-top:32px}.period-heading h2,.party-heading h2,.style-heading h2{font-size:22px}.period-card{height:min(29dvh,200px)}.period-deck{max-height:34dvh}.party-visual{max-height:22dvh}.style-grid{max-height:none}.style-name,.style-card:nth-child(1) .style-name{font-size:15px}.finding-subtitle{display:none}.finding-title{font-size:26px}.finding-ready{margin-top:7px}}
+@media(max-width:350px){.counter-row{grid-template-columns:34px minmax(0,1fr) 34px}.counter-button{width:34px;height:40px}.stay-fact{font-size:10px}.trip-carousel-controls button{width:32px}.match-screen .section-kicker{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.finding-card{transition:none!important}}
+
+  
+/* V17 final — content stays together, even on tall phones. */
+.finding-shell{grid-template-columns:minmax(0,1fr)}
+.finding-top{width:100%;min-width:0}.finding-visual{min-width:0}.finding-status{min-width:0}
+.period-card{touch-action:pan-y}
+@media(max-width:780px){
+ .period-screen,.party-screen,.style-screen{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px}
+ .period-heading,.party-heading,.style-heading{flex:0 0 auto;align-self:center}
+ .period-stage{flex:0 1 auto;height:min(39dvh,318px);min-height:0;padding-bottom:20px}
+ .period-deck{height:100%;max-height:none}
+ .period-card{height:min(32dvh,255px);max-height:calc(100% - 14px)}
+ .period-footer,.party-footer,.style-footer{flex:0 0 auto}
+ .party-layout{height:min(48dvh,365px);flex:0 1 auto;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:8px;overflow:auto}
+ .party-visual{height:100%;max-height:none}
+ .style-grid{height:min(45dvh,360px);flex:0 1 auto;align-self:center;max-height:none}
+}
+@media(max-width:780px) and (max-height:580px){.period-screen,.party-screen,.style-screen{gap:6px}.period-stage{height:35dvh}.party-layout{height:48dvh}.style-grid{height:46dvh}}
+
+</style>
 </head>
 
 <body>
@@ -3391,33 +3432,9 @@
         </button>
       </div>
 
-      <!-- BEACH -->
-      <article class="story-section story-hero" id="matchBeachSection">
-        <img id="matchBeachHero" src="images/results/perea-beach.webp" alt="">
-
-        <div class="story-hero-content">
-          <div class="story-eyebrow" data-i18n="firstExperience">Your first Halkidiki experience</div>
-
-          <h2 id="matchBeachName">Perea Beach</h2>
-
-          <p class="story-hero-description" id="matchBeachDescription">
-            A long sandy shoreline with shallow water and an easy-going seaside promenade, combining relaxed beach time with cafés, tavernas and evening walks by the Thermaic Gulf.
-          </p>
-
-          <div class="beach-facts" id="matchBeachFacts">
-            <span class="fact-pill">Very shallow water</span>
-            <span class="fact-pill">Family friendly</span>
-            <span class="fact-pill">Long promenade</span>
-            <span class="fact-pill">Sunset views</span>
-          </div>
-        </div>
-
-        <div class="story-scroll-cue" data-i18n="scrollExperience">Scroll into your trip</div>
-      </article>
-
       <!-- STAY -->
       <article class="story-section light-section" id="matchStaySection">
-        <div class="light-section-inner stay-grid">
+        <div class="trip-demo" id="tripDemo" hidden></div><div class="trip-intro"><div><div class="section-kicker" data-i18n="firstExperience">Your first Halkidiki experience</div><h2 data-i18n="yourTrip">Your Halkidiki trip</h2></div><div class="trip-summary" id="tripSummary"></div></div><div class="light-section-inner stay-grid trip-panel">
           <div class="stay-gallery" id="stayGallery">
             <div class="stay-slide active">
               <img src="images/results/stay-01.webp" alt="" onerror="this.style.display='none'">
@@ -3466,88 +3483,10 @@
               </button>
             </div>
           </div>
-        </div>
+        </div><a class="trip-down" href="#matchBeachSection" data-i18n="scrollTrip">Discover your beach and nearby places ↓</a>
       </article>
 
-      <!-- START OF DAY -->
-      <article class="story-section story-photo" id="matchStartSection">
-        <img id="matchStartImage" src="images/results/coffee-by-sea.webp" alt="">
-
-        <div class="story-photo-content">
-          <div class="story-eyebrow" data-i18n="startDay">Start your day by the sea</div>
-          <h3 id="matchStartTitle">Coffee at Kohyli</h3>
-          <p id="matchStartText">
-            Begin with coffee right on the beachfront before settling into the day. Kohyli combines sea views, sunbeds and a relaxed morning atmosphere.
-          </p>
-
-          <div class="inline-chips" id="matchStartChips">
-            <span class="inline-chip">Coffee</span>
-            <span class="inline-chip">Breakfast</span>
-            <span class="inline-chip">Beachfront</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- BEACH TIME -->
-      <article class="story-section story-photo" id="matchBeachTimeSection">
-        <img id="matchBeachTimeImage" src="images/results/perea-beach2.webp" alt="">
-
-        <div class="story-photo-content">
-          <div class="story-eyebrow" data-i18n="beachTime">Your beach time</div>
-          <h3 id="matchBeachTimeTitle">Take it slow at Perea</h3>
-          <p id="matchBeachTimeText" class="beach-time-note" hidden></p>
-
-          <div class="beach-ideal-block">
-            <span class="beach-detail-label" data-i18n="idealForLabel">Ideal for</span>
-            <div class="inline-chips" id="matchBeachIdeal"></div>
-          </div>
-
-          <div class="beach-detail-grid" id="matchBeachInfoGrid"></div>
-        </div>
-      </article>
-
-      <!-- BEACH BARS -->
-      <article class="story-section light-section beach-bars-section" id="matchBeachBarsSection">
-        <div class="light-section-inner">
-          <div class="section-kicker" data-i18n="beachBarsKicker">On this beach</div>
-          <h3 class="section-display-title" data-i18n="beachBarsTitle">Beach bars nearby</h3>
-          <div class="beach-bar-list" id="matchBeachBarsList"></div>
-        </div>
-      </article>
-
-      <!-- LUNCH -->
-      <article class="story-section light-section" id="matchLunchSection">
-        <div class="light-section-inner light-story-card">
-          <div class="light-story-image result-gallery" id="matchLunchGallery"></div>
-
-          <div class="light-story-copy">
-            <div class="section-kicker" data-i18n="lunchSea">Lunch by the sea</div>
-            <h3 id="matchLunchName">Aigialos</h3>
-
-
-            <div class="restaurant-meta" id="matchLunchMeta">
-              <span>Greek</span>
-              <span>Seafood</span>
-              <span>Sea view</span>
-              <span>Family friendly</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- SOMETHING DIFFERENT -->
-      <article class="story-section story-photo" id="matchExperienceSection">
-        <img id="matchExperienceImage" src="images/results/waterbus.webp" alt="">
-
-        <div class="story-photo-content">
-          <div class="story-eyebrow" data-i18n="somethingDifferent">Try something different</div>
-          <h3 id="matchExperienceName">Take the Waterbus</h3>
-          <p id="matchExperienceText">
-            See the Thermaic Gulf from the water with the seasonal Thessaloniki Waterbus, connecting the beach suburbs with the city by sea.
-          </p>
-        </div>
-      </article>
-
+<article class="story-section" id="matchBeachSection"><div class="section-kicker" data-i18n="beachTime">Your beach time</div><h3 id="matchBeachName"></h3><div class="trip-panel trip-beach-grid"><div class="trip-beach-gallery result-gallery" id="matchBeachGallery"></div><div class="trip-beach-copy"><p id="matchBeachDescription"></p><div class="beach-facts" id="matchBeachFacts"></div><div class="beach-detail-grid" id="matchBeachInfoGrid"></div><div class="beach-ideal-block"><span class="beach-detail-label" data-i18n="idealForLabel">Ideal for</span><div class="inline-chips" id="matchBeachIdeal"></div></div><a class="trip-link" id="matchBeachLink" data-i18n="openBeach">Explore this beach →</a></div></div></article><article class="story-section" id="matchBeachBarsSection"><div class="section-kicker" data-i18n="beachBarsKicker"></div><div class="trip-heading-row"><h3 data-i18n="beachBarsTitle">Beach bars nearby</h3><div class="trip-carousel-controls" data-controls="matchBeachBarsList"></div></div><div class="trip-carousel beach-bar-list" id="matchBeachBarsList"></div></article><article class="story-section" id="matchServicesSection"><div class="section-kicker" data-i18n="localKicker"></div><div class="trip-heading-row"><h3 data-i18n="localTitle">Services & experiences</h3><div class="trip-carousel-controls" data-controls="matchServicesList"></div></div><div class="trip-carousel beach-bar-list" id="matchServicesList"></div></article><article class="story-section" id="matchLunchSection"><div class="section-kicker" data-i18n="diningKicker"></div><div class="trip-heading-row"><h3 data-i18n="diningTitle">Restaurants nearby</h3><div class="trip-carousel-controls" data-controls="matchRestaurantsList"></div></div><div class="trip-carousel beach-bar-list" id="matchRestaurantsList"></div></article>
       <div class="result-media-viewer" id="resultMediaViewer" aria-hidden="true">
         <button class="viewer-close" id="viewerClose" type="button" aria-label="Close">×</button>
         <button class="viewer-arrow viewer-prev" id="viewerPrev" type="button" aria-label="Previous image">‹</button>
@@ -3623,6 +3562,7 @@
 
     const translations = {
       en: {
+        yourTrip: "Your Halkidiki trip", scrollTrip: "Discover your beach and nearby places ↓", openBeach: "Explore this beach →", localKicker: "Around your stay", localTitle: "Services & experiences", diningKicker: "Taste the coast", diningTitle: "Restaurants nearby",
         eyebrow: "Your holiday starts now",
         title: "Take me to Halkidiki",
         introPromise: "Your whole Halkidiki holiday. Built around you.",
@@ -3674,6 +3614,7 @@
       },
 
       ro: {
+        yourTrip: "Vacanța ta în Halkidiki", scrollTrip: "Descoperă plaja și locurile din apropiere ↓", openBeach: "Explorează această plajă →", localKicker: "În jurul cazării", localTitle: "Servicii și experiențe", diningKicker: "Gustul litoralului", diningTitle: "Restaurante în apropiere",
         eyebrow: "Vacanța ta începe acum",
         title: "Du-mă în Halkidiki",
         introPromise: "Întreaga ta vacanță în Halkidiki. Creată în jurul tău.",
@@ -4313,7 +4254,6 @@
     const matchScreen = document.getElementById("matchScreen");
     const backToFinding = document.getElementById("backToFinding");
 
-    const matchBeachHero = document.getElementById("matchBeachHero");
     const matchBeachName = document.getElementById("matchBeachName");
     const matchBeachDescription = document.getElementById("matchBeachDescription");
     const matchBeachFacts = document.getElementById("matchBeachFacts");
@@ -4324,27 +4264,14 @@
     const stayGallery = document.getElementById("stayGallery");
     const stayGalleryDots = document.getElementById("stayGalleryDots");
 
-    const matchStartImage = document.getElementById("matchStartImage");
-    const matchStartTitle = document.getElementById("matchStartTitle");
-    const matchStartText = document.getElementById("matchStartText");
-    const matchStartChips = document.getElementById("matchStartChips");
 
-    const matchBeachTimeImage = document.getElementById("matchBeachTimeImage");
-    const matchBeachTimeTitle = document.getElementById("matchBeachTimeTitle");
-    const matchBeachTimeText = document.getElementById("matchBeachTimeText");
     const matchBeachIdeal = document.getElementById("matchBeachIdeal");
     const matchBeachInfoGrid = document.getElementById("matchBeachInfoGrid");
 
     const matchBeachBarsSection = document.getElementById("matchBeachBarsSection");
     const matchBeachBarsList = document.getElementById("matchBeachBarsList");
 
-    const matchLunchGallery = document.getElementById("matchLunchGallery");
-    const matchLunchName = document.getElementById("matchLunchName");
-    const matchLunchMeta = document.getElementById("matchLunchMeta");
 
-    const matchExperienceImage = document.getElementById("matchExperienceImage");
-    const matchExperienceName = document.getElementById("matchExperienceName");
-    const matchExperienceText = document.getElementById("matchExperienceText");
 
     const likeThisStay = document.getElementById("likeThisStay");
     const anotherStay = document.getElementById("anotherStay");
@@ -4952,9 +4879,9 @@
       if (!step) return;
 
       findingTitle.style.opacity = "0";
-      findingTitle.style.transform = "translateY(8px)";
+      findingTitle.style.transform = "none";
       findingSubtitle.style.opacity = "0";
-      findingSubtitle.style.transform = "translateY(8px)";
+      findingSubtitle.style.transform = "none";
 
       window.setTimeout(() => {
         findingTitle.textContent = step.title;
@@ -5008,7 +4935,7 @@
             }
           }, 450);
         }
-      }, 1150);
+      }, 1650);
     }
 
 
@@ -5757,7 +5684,7 @@
       return shortlist;
     }
 
-    function pickBestLinkedRestaurant(beachId, type, state) {
+    function rankedLinkedRestaurants(beachId, type, state) {
       const requested = Array.isArray(type) ? type : [type];
       const requestedTokens = requested.map(categoryToken);
 
@@ -5784,7 +5711,11 @@
 
           return { item, score };
         })
-        .sort((a, b) => b.score - a.score)[0]?.item ?? null;
+        .sort((a, b) => b.score - a.score).map(entry => entry.item);
+    }
+
+    function pickBestLinkedRestaurant(beachId, type, state) {
+      return rankedLinkedRestaurants(beachId, type, state)[0] ?? null;
     }
 
     function pickBestExperienceIndex(beachId, state) {
@@ -5888,7 +5819,7 @@
         });
       };
 
-      if (Number.isFinite(Number(detail?.length))) {
+      if (detail?.length != null && detail.length !== "" && Number.isFinite(Number(detail.length))) {
         push("Beach length", "Lungime plajă", `${Number(detail.length)} m`);
       }
 
@@ -6111,6 +6042,7 @@
 
       return {
         id: item.id,
+        kind: source,
         image,
         name: {
           en: titleEn,
@@ -6121,6 +6053,12 @@
           ro: cleanText(data.descriptionRo ?? data.descriptionEn ?? "", 300)
         }
       };
+    }
+
+    function indexedPlace(item, kind) {
+      const rawMeta = kind === "restaurants" ? [item.type, ...(item.cuisineTypes ?? []), ...(item.features ?? []).filter(v => /sunbed|sea_view|family|parking|beachfront/i.test(String(v)))] : [item.categoryEn ?? item.category ?? item.type];
+      const images = detailImageList(kind, item.id, item, [item.previewImage, item.image].filter(Boolean));
+      return {id:item.id, kind, featured:item.featured === true, images, name:{en:item.titleEn ?? item.name?.en ?? item.id, ro:item.titleRo ?? item.name?.ro ?? item.titleEn ?? item.id}, meta:{en:rawMeta.filter(Boolean).slice(0,5).map(v=>translateRestaurantMeta(v,"en")),ro:rawMeta.filter(Boolean).slice(0,5).map(v=>translateRestaurantMeta(v,"ro"))}, text:{en:cleanText(item.shortEn ?? "",180),ro:cleanText(item.shortRo ?? item.shortEn ?? "",180)}};
     }
 
     async function buildFullMatch(candidate) {
@@ -6138,13 +6076,18 @@
       const beachData = beachDetail ?? beachIndex ?? {};
       const accData = accommodationDetail ?? accIndex ?? {};
 
-      const [startOfDay, beachBars, lunch, experience] = await Promise.all([
-        buildStartOfDay(beachId, tripState),
+      const [beachBars, lunch, experience] = await Promise.all([
         buildBeachBars(beachId, tripState),
         buildLunch(beachId, tripState),
         buildExperience(beachId, tripState)
       ]);
 
+      const barsIndex = rankedLinkedRestaurants(beachId, "beach_bar", tripState);
+      const diningIndex = rankedLinkedRestaurants(beachId, "restaurant", tripState);
+      const allBars = [...beachBars.map(bar => ({...bar, kind:"restaurants", featured: barsIndex.find(item=>item.id===bar.id)?.featured === true})), ...barsIndex.filter(item=>!beachBars.some(bar=>bar.id===item.id)).map(item=>indexedPlace(item,"restaurants"))];
+      const dining = diningIndex.map(item => item.id===lunch?.id ? {...indexedPlace(item,"restaurants"),...lunch} : indexedPlace(item,"restaurants"));
+      const services = [...linkedLocalBusinesses(beachId).map(item=>indexedPlace(item,"local-businesses")), ...linkedWhatToDo(beachId).map(item=>indexedPlace(item,"what-to-do"))];
+      if (experience) { const i = services.findIndex(item=>item.id===experience.id && item.kind===experience.kind); if(i>=0) { const item=services.splice(i,1)[0]; services.unshift({...item,...experience,images:[...new Set([experience.image,...item.images].filter(Boolean))]}); } }
       const beachImages = detailImageList(
         "beaches",
         beachId,
@@ -6240,7 +6183,7 @@
         addAccFact(viewText, viewText);
       }
 
-      if (Number.isFinite(Number(distanceMeters))) {
+      if (distanceMeters != null && distanceMeters !== "" && Number.isFinite(Number(distanceMeters))) {
         const meters = Number(distanceMeters);
         const enDistance = meters < 1000
           ? `${Math.round(meters)} m to beach`
@@ -6284,6 +6227,7 @@
             en: descriptionEn || cleanText(beachIndex?.name?.en ?? "", 300),
             ro: descriptionRo || descriptionEn
           },
+          images: beachImages.slice(0,3),
           heroImage: beachImages[0] ?? mediaUrl("beaches", beachId, beachIndex?.previewImage ?? ""),
           beachTimeImage: beachImages[1] ?? beachImages[0] ?? "",
           facts: {
@@ -6321,8 +6265,9 @@
           }
         },
 
-        startOfDay,
-        beachBars,
+        beachBars: allBars,
+        restaurants: dining,
+        services,
 
         beachTime: {
           title: {
@@ -6723,13 +6668,14 @@
       let dragStart = 0;
       let dragDelta = 0;
       container.onpointerdown = (event) => {
+        if (event.target.closest("button")) return;
         dragStart = event.clientX;
         dragDelta = 0;
-        container.setPointerCapture?.(event.pointerId);
       };
       container.onpointermove = (event) => {
         if (!dragStart) return;
         dragDelta = event.clientX - dragStart;
+        if (Math.abs(dragDelta) > 10) container.setPointerCapture?.(event.pointerId);
       };
       container.onpointerup = (event) => {
         if (dragDelta <= -38) show(active + 1);
@@ -6738,6 +6684,7 @@
         dragDelta = 0;
         try { container.releasePointerCapture?.(event.pointerId); } catch (_) {}
       };
+      container.onpointercancel = () => { dragStart = 0; dragDelta = 0; };
     }
 
     function renderBeachInfo(items) {
@@ -6754,133 +6701,42 @@
       });
     }
 
-    function renderBeachBars(items) {
-      if (!matchBeachBarsSection || !matchBeachBarsList) return;
-      const bars = items ?? [];
-      if (!bars.length) {
-        matchBeachBarsSection.style.display = "none";
-        return;
-      }
-
-      matchBeachBarsSection.style.display = "";
-      matchBeachBarsList.innerHTML = "";
-
-      bars.forEach((bar) => {
-        const card = document.createElement("article");
-        card.className = "beach-bar-card";
-
-        const media = document.createElement("div");
-        media.className = "beach-bar-media";
-        const image = document.createElement("img");
-        image.src = bar.images?.[0] ?? "";
-        image.alt = "";
-        image.loading = "lazy";
-        if ((bar.images ?? []).length) {
-          image.addEventListener("click", () => openMediaViewer(bar.images, 0));
-        }
-        media.appendChild(image);
-
-        const body = document.createElement("div");
-        body.className = "beach-bar-body";
-        const title = document.createElement("h4");
-        title.textContent = localizedValue(bar.name);
-        const meta = document.createElement("div");
-        meta.className = "restaurant-meta";
-        renderPills(meta, localizedArray(bar.meta), "");
-        body.append(title, meta);
-
-        card.append(media, body);
-        matchBeachBarsList.appendChild(card);
+    function renderTripCarousel(id, items) {
+      const list=document.getElementById(id); const controls=document.querySelector(`[data-controls="${id}"]`); const entries=(items??[]).filter(Boolean);
+      list.onscroll=null;list.innerHTML=""; controls.innerHTML=""; list.scrollLeft=0;
+      if(!entries.length){ const p=document.createElement("p");p.className="trip-empty";p.textContent=currentLanguage==="ro"?"Nu avem încă locații listate aici.":"No places listed here yet.";list.append(p);return; }
+      entries.forEach(item=>{
+        const card=document.createElement("article");card.className="beach-bar-card";
+        const media=document.createElement("div");media.className="beach-bar-media";
+        const photos=[...new Set((item.images??[item.image]).filter(Boolean))];
+        if(photos.length){const img=document.createElement("img");img.alt=localizedValue(item.name);img.loading="lazy";img.src=photos[0];img.onerror=()=>{img.style.display="none"};img.addEventListener("click",()=>openMediaViewer(photos));media.append(img);}
+        const body=document.createElement("div");body.className="beach-bar-body";const name=document.createElement("h4");name.textContent=localizedValue(item.name);body.append(name);
+        const meta=document.createElement("div");meta.className="restaurant-meta";renderPills(meta,localizedArray(item.meta),"");if(meta.children.length)body.append(meta);
+        const text=localizedValue(item.text);if(text){const p=document.createElement("p");p.className="trip-description";p.textContent=text;body.append(p);}
+        const route=item.kind==="local-businesses"?"local-business.html":item.kind==="what-to-do"?"what-to-do.html":item.featured===true?"place.html":null;
+        if(route&&item.id){const a=document.createElement("a");a.className="trip-link";a.href=`${route}?id=${encodeURIComponent(item.id)}`;a.textContent=currentLanguage==="ro"?"Vezi detalii →":"View details →";body.append(a);}else if(item.kind==="restaurants"){const p=document.createElement("p");p.className="trip-preview";p.textContent=currentLanguage==="ro"?"Previzualizare":"Preview";body.append(p);}
+        card.append(media,body);list.append(card);
       });
+      if(entries.length<2)return;
+      const prev=document.createElement("button"),next=document.createElement("button"),count=document.createElement("span");prev.type=next.type="button";prev.textContent="‹";next.textContent="›";prev.setAttribute("aria-label",currentLanguage==="ro"?"Anterior":"Previous");next.setAttribute("aria-label",currentLanguage==="ro"?"Următor":"Next");count.className="trip-count";
+      const stride=()=>list.children[1].offsetLeft-list.children[0].offsetLeft;
+      const update=()=>{const index=Math.max(0,Math.min(entries.length-1,Math.round(list.scrollLeft/Math.max(1,stride()))));count.textContent=`${index+1}/${entries.length}`;prev.disabled=index===0;next.disabled=index===entries.length-1;};
+      prev.onclick=()=>list.scrollBy({left:-stride(),behavior:"smooth"});next.onclick=()=>list.scrollBy({left:stride(),behavior:"smooth"});list.onscroll=update;controls.append(prev,count,next);update();
     }
-
     function renderMatch(match) {
-      currentMatch = match;
-
-      setResultImage(
-        matchBeachHero,
-        match.beach.heroImage,
-        [
-          match.beach.beachTimeImage,
-          "images/beach_background.webp"
-        ]
-      );
-      matchBeachName.textContent = localizedValue(match.beach.name);
-      matchBeachDescription.textContent = localizedValue(match.beach.description);
-      renderPills(matchBeachFacts, localizedArray(match.beach.facts), "fact-pill");
-
-      matchStayName.textContent = localizedValue(match.accommodation.name);
-      if (matchStayDescription) matchStayDescription.style.display = "none";
-      renderStayFacts(localizedArray(match.accommodation.facts));
-      matchStayFacts.classList.toggle(
-        "is-rich",
-        localizedArray(match.accommodation.facts).length >= 6
-      );
-      renderStayGallery(match.accommodation.images ?? []);
-
-      const startSection = document.getElementById("matchStartSection");
-      if (match.startOfDay) {
-        startSection.style.display = "";
-        setResultImage(
-          matchStartImage,
-          match.startOfDay.image,
-          [
-            match.beach.heroImage,
-            "images/beach_background.webp"
-          ]
-        );
-        matchStartTitle.textContent = localizedValue(match.startOfDay.name);
-        matchStartText.textContent = localizedValue(match.startOfDay.text);
-        renderPills(matchStartChips, localizedArray(match.startOfDay.chips), "inline-chip");
-      } else {
-        startSection.style.display = "none";
-      }
-
-      setResultImage(
-        matchBeachTimeImage,
-        match.beach.beachTimeImage,
-        [
-          match.beach.heroImage,
-          "images/beach_background.webp"
-        ]
-      );
-      matchBeachTimeTitle.textContent = localizedValue(match.beachTime.title);
-      if (matchBeachTimeText) matchBeachTimeText.textContent = "";
-      renderPills(matchBeachIdeal, localizedArray(match.beach.idealFor), "inline-chip");
-      renderBeachInfo(localizedArray(match.beach.info));
-      renderBeachBars(match.beachBars);
-
-      const lunchSection = document.getElementById("matchLunchSection");
-      if (match.lunch) {
-        lunchSection.style.display = "";
-        renderCompactGallery(
-          matchLunchGallery,
-          match.lunch.images?.length ? match.lunch.images : [match.lunch.image],
-          "restaurant"
-        );
-        matchLunchName.textContent = localizedValue(match.lunch.name);
-        renderPills(matchLunchMeta, localizedArray(match.lunch.meta), "");
-      } else {
-        lunchSection.style.display = "none";
-      }
-
-      const experienceSection = document.getElementById("matchExperienceSection");
-      if (match.experience) {
-        experienceSection.style.display = "";
-        setResultImage(
-          matchExperienceImage,
-          match.experience.image,
-          [
-            match.beach.beachTimeImage,
-            match.beach.heroImage,
-            "images/beach_background.webp"
-          ]
-        );
-        matchExperienceName.textContent = localizedValue(match.experience.name);
-        matchExperienceText.textContent = localizedValue(match.experience.text);
-      } else {
-        experienceSection.style.display = "none";
-      }
+      currentMatch=match;
+      const ro=currentLanguage==="ro";
+      document.getElementById("tripDemo").hidden=match!==demoMatch;
+      document.getElementById("tripDemo").textContent=ro?"Previzualizare locală — nu este o recomandare live.":"Local preview — not a live recommendation.";
+      const period=periods.find(p=>p.id===tripState.period);document.getElementById("tripSummary").textContent=[period?periodText(period,"name"):null,`${tripState.adults+tripState.children} ${ro?"persoane":"guests"}`].filter(Boolean).join(" · ");
+      matchStayName.textContent=localizedValue(match.accommodation.name);renderStayFacts(localizedArray(match.accommodation.facts));matchStayFacts.classList.toggle("is-rich",localizedArray(match.accommodation.facts).length>=6);renderStayGallery(match.accommodation.images??[]);
+      matchBeachName.textContent=localizedValue(match.beach.name);matchBeachDescription.textContent=localizedValue(match.beach.description);renderPills(matchBeachFacts,localizedArray(match.beach.facts),"fact-pill");
+      renderCompactGallery(document.getElementById("matchBeachGallery"),(match.beach.images??[match.beach.heroImage,match.beach.beachTimeImage]).slice(0,3),"beach");
+      renderBeachInfo(localizedArray(match.beach.info));renderPills(matchBeachIdeal,localizedArray(match.beach.idealFor),"inline-chip");document.querySelector(".beach-ideal-block").hidden=!matchBeachIdeal.children.length;
+      document.getElementById("matchBeachLink").href=`beach.html?id=${encodeURIComponent(match.beach.id)}`;
+      renderTripCarousel("matchBeachBarsList",match.beachBars??(match.startOfDay?[{...match.startOfDay,kind:"restaurants",meta:match.startOfDay.chips}]:[]));
+      renderTripCarousel("matchServicesList",match.services??(match.experience?[match.experience]:[]));
+      renderTripCarousel("matchRestaurantsList",match.restaurants??(match.lunch?[{...match.lunch,kind:"restaurants"}]:[]));
     }
 
     let matchToastTimer = null;
@@ -7102,12 +6958,13 @@
       dragStartX = event.clientX;
       dragDeltaX = 0;
       periodStage.classList.add("dragging");
-      periodStage.setPointerCapture?.(event.pointerId);
+
     });
 
     periodStage.addEventListener("pointermove", (event) => {
       if (!isDragging) return;
       dragDeltaX = event.clientX - dragStartX;
+      if (Math.abs(dragDeltaX) > 10) periodStage.setPointerCapture?.(event.pointerId);
     });
 
     function finishDrag(event) {
@@ -7135,7 +6992,7 @@
     }
 
     periodStage.addEventListener("pointerup", finishDrag);
-    periodStage.addEventListener("pointercancel", finishDrag);
+    periodStage.addEventListener("pointercancel", () => { isDragging = false; dragDeltaX = 0; periodStage.classList.remove("dragging"); });
 
     periodStage.addEventListener("wheel", (event) => {
       if (Math.abs(event.deltaX) < 8 && Math.abs(event.deltaY) < 8) return;
@@ -7312,12 +7169,13 @@
       stayDragging = true;
       stayDragStartX = event.clientX;
       stayDragDeltaX = 0;
-      stayGallery.setPointerCapture?.(event.pointerId);
+      if (event.target.closest("button")) stayDragging = false;
     });
 
     stayGallery.addEventListener("pointermove", (event) => {
       if (!stayDragging) return;
       stayDragDeltaX = event.clientX - stayDragStartX;
+      if (Math.abs(stayDragDeltaX) > 10) stayGallery.setPointerCapture?.(event.pointerId);
     });
 
     function finishStayDrag(event) {
@@ -7334,7 +7192,7 @@
     }
 
     stayGallery.addEventListener("pointerup", finishStayDrag);
-    stayGallery.addEventListener("pointercancel", finishStayDrag);
+    stayGallery.addEventListener("pointercancel", () => { stayDragging = false; stayDragDeltaX = 0; });
 
     viewerClose.addEventListener("click", closeMediaViewer);
     viewerPrev.addEventListener("click", () => { viewerIndex -= 1; updateMediaViewer(); });
@@ -7370,6 +7228,11 @@
     renderStyleGrid();
     setLanguage(currentLanguage);
 
+    document.querySelector(".trip-down").addEventListener("click", event => {
+      event.preventDefault();
+      const target = document.getElementById("matchBeachSection");
+      matchScreen.scrollTo({top: target.offsetTop - document.querySelector(".match-topbar").offsetHeight, behavior:"smooth"});
+    });
     const requestedStart =
       new URLSearchParams(window.location.search).get("start");
 
